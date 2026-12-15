@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>엑셀 정리, 함수 대신 말로 — 데이터 정리와 분석을 AI에게 맡기는 순서 — Re:Frame Log</title>
+  <meta name="description" content="SUMIF를 외우지 않아도 됩니다. 표를 AI가 읽을 수 있는 형태로 넘기고, 검증 가능한 결과를 받아오는 4단계와 흔한 함정." />
+  <meta name="author" content="박선례" />
+  <meta name="keywords" content="AI 엑셀, 데이터 정리, 구글시트, AI 데이터 분석, 시각화, 업무 효율" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://blog.re-frame.kr/posts/ai-excel-data-clean.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Re:Frame Log" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="엑셀 정리, 함수 대신 말로 — 데이터 정리와 분석을 AI에게 맡기는 순서" />
+  <meta property="og:description" content="SUMIF를 외우지 않아도 됩니다. 표를 AI가 읽을 수 있는 형태로 넘기고, 검증 가능한 결과를 받아오는 4단계와 흔한 함정." />
+  <meta property="og:url" content="https://blog.re-frame.kr/posts/ai-excel-data-clean.html" />
+  <meta property="og:image" content="https://blog.re-frame.kr/assets/og-cover.png" />
+  <meta property="article:published_time" content="2026-11-24" />
+  <meta property="article:section" content="AI 업무실무" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="엑셀 정리, 함수 대신 말로 — 데이터 정리와 분석을 AI에게 맡기는 순서" />
+  <meta name="twitter:description" content="SUMIF를 외우지 않아도 됩니다. 표를 AI가 읽을 수 있는 형태로 넘기고, 검증 가능한 결과를 받아오는 4단계와 흔한 함정." />
+  <meta name="twitter:image" content="https://blog.re-frame.kr/assets/og-cover.png" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Re:Frame Log RSS" href="../feed.xml" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "엑셀 정리, 함수 대신 말로 — 데이터 정리와 분석을 AI에게 맡기는 순서",
+    "description": "SUMIF를 외우지 않아도 됩니다. 표를 AI가 읽을 수 있는 형태로 넘기고, 검증 가능한 결과를 받아오는 4단계와 흔한 함정.",
+    "datePublished": "2026-11-24",
+    "dateModified": "2026-11-24",
+    "inLanguage": "ko-KR",
+    "articleSection": "AI 업무실무",
+    "keywords": "AI 엑셀, 데이터 정리, 구글시트, AI 데이터 분석, 시각화, 업무 효율",
+    "url": "https://blog.re-frame.kr/posts/ai-excel-data-clean.html",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://blog.re-frame.kr/posts/ai-excel-data-clean.html" },
+    "author": {
+      "@type": "Person",
+      "name": "박선례",
+      "jobTitle": "AI 활용 전문 강사",
+      "worksFor": { "@type": "Organization", "name": "(주)리프레임", "url": "https://re-frame.kr" }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "(주)리프레임",
+      "url": "https://re-frame.kr",
+      "founder": { "@type": "Person", "name": "박선례" }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Re:Frame Log", "item": "https://blog.re-frame.kr/" },
+      { "@type": "ListItem", "position": 2, "name": "AI 업무실무", "item": "https://blog.re-frame.kr/" },
+      { "@type": "ListItem", "position": 3, "name": "엑셀 정리, 함수 대신 말로 — 데이터 정리와 분석을 AI에게 맡기는 순서" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="wrap">
+    <header class="masthead">
+      <a class="brand" href="../index.html" aria-label="Re:Frame Log 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E4D40" />
+          <path d="M9 23V9h6.4c2.5 0 4.1 1.4 4.1 3.6 0 1.7-1 2.9-2.5 3.3l3 4.6h-2.9l-2.7-4.3h-2.6V23H9Zm2.8-6.6h3.4c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-3.4v3.2Z" fill="#FAF9F6" />
+          <rect x="9" y="25" width="9" height="1.6" rx="0.8" fill="#B85D3B" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Re:Frame <span>Log</span></span>
+          <span class="brand-domain">blog.re-frame.kr</span>
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="바로가기">
+        <a class="nav-cta" href="https://ai.re-frame.kr">AI 교육 문의 →</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="back-row">
+        <a class="back-btn" href="../index.html">← 전체 글 목록으로</a>
+      </div>
+
+      <article class="article-shell">
+        <div class="hero-meta">
+          <span class="tag">AI 업무실무</span>
+          <span>·</span>
+          <time datetime="2026-11-24">2026.11.24</time>
+          <span>·</span>
+          <span>읽기 6분</span>
+        </div>
+        <h1 class="article-title">엑셀 정리, 함수 대신 말로 — 데이터 정리와 분석을 AI에게 맡기는 순서</h1>
+
+        <div class="article-byline">
+          <div class="avatar" aria-hidden="true">선</div>
+          <div><strong>박선례</strong> · (주)리프레임 대표 · AI 활용 전문 강사</div>
+        </div>
+
+        <div class="prose">
+          <p>엑셀 교육을 하면 꼭 나오는 장면이 있습니다. 함수 하나를 설명하는데 절반이 따라오지 못하고, 나머지 절반은 이미 아는 내용에 지루해하는 장면입니다. 그래서 요즘은 함수를 가르치는 대신 <strong>표를 AI에게 읽히는 방법</strong>부터 다룹니다.</p>
+          <p>여기서 중요한 전제가 하나 있습니다. AI는 표를 '보는' 것이 아니라 '읽는' 것입니다. 어떻게 넘기느냐에 따라 결과가 완전히 달라집니다.</p>
+
+          <h2>1단계: 표를 AI가 읽을 수 있는 형태로 만듭니다</h2>
+          <p>가장 흔한 실패는 화면을 캡처해 붙이는 것입니다. 병합된 셀, 숨은 열, 색으로 표시한 구분이 있으면 AI는 그 의미를 놓칩니다. 다음 세 가지만 먼저 정리하세요.</p>
+          <ul>
+            <li><strong>첫 줄은 제목만</strong> — 병합을 풀고, 제목 줄에 항목명을 한 번씩만 넣습니다.</li>
+            <li><strong>빈 줄·소계 행 제거</strong> — 중간 합계 행이 있으면 AI가 그 행을 데이터로 착각합니다.</li>
+            <li><strong>단위를 제목에 표기</strong> — "금액"이 아니라 "금액(원)", "인원"이 아니라 "인원(명)".</li>
+          </ul>
+          <p>정리한 표는 CSV로 저장해 첨부하거나, 필요한 열만 복사해 붙입니다. 개인정보가 들어 있는 열(이름, 연락처, 주민번호)은 <strong>넣기 전에 반드시 삭제</strong>합니다. 분석에 이름은 필요 없습니다.</p>
+
+          <h2>2단계: 질문을 '분석'이 아니라 '확인'으로 바꿉니다</h2>
+          <p>"이 데이터 분석해줘"는 결과가 밋밋합니다. 대신 이렇게 묻습니다.</p>
+          <ol>
+            <li>"이 표의 전체 행 수와, 비어 있는 셀이 있는 열을 알려 주세요." (자료 상태 점검)</li>
+            <li>"'신청일' 기준으로 월별 건수를 표로 만들어 주세요. 날짜 형식이 섞여 있으면 먼저 알려 주세요." (정리)</li>
+            <li>"'과정'별 평균 만족도와 응답 인원을 함께 표로 보여 주세요. 응답이 5건 미만인 과정은 표시해 주세요." (해석 주의)</li>
+            <li>"위 결과를 근거로, 다음 분기에 점검할 항목 3가지를 제안해 주세요." (활용)</li>
+          </ol>
+          <p>3번에서 "응답이 적은 항목을 표시해 달라"고 한 부분이 핵심입니다. 숫자만 보면 적은 표본의 평균이 큰 표본보다 눈에 띄어 판단을 흔듭니다. AI에게 이 조건을 걸어 두면 그런 착시를 줄일 수 있습니다.</p>
+
+          <blockquote class="pull-quote">“AI가 계산한 값을 믿는 것이 아니라, AI가 어디서 틀릴 수 있는지 아는 것이 데이터 활용 능력입니다.”</blockquote>
+
+          <div class="callout">
+            <div class="callout-label">검증 3종 세트</div>
+            <p>① 합계·건수는 원본 표에서 한 번 더 확인 ② AI가 만든 수식은 열 하나를 골라 직접 계산해 대조 ③ 그래프는 축 범위를 확인. 이 세 가지만 습관이 되면 실무에서 사고가 나지 않습니다.</p>
+          </div>
+
+          <h2>3단계: 시각화는 마지막에, 한 장만</h2>
+          <p>보고에 쓸 그래프는 AI에게 "어떤 차트가 좋을까"를 묻는 대신, 비교하려는 것을 먼저 정합니다. 월별 추이라면 꺾은선, 항목 간 비교라면 막대, 비중이라면 누적 막대나 원형입니다. 차트 종류를 정한 뒤 데이터를 넘기면 결과가 깔끔합니다.</p>
+          <p>그래프는 보고서 한 장에 하나면 충분합니다. 여러 개를 넣으면 읽는 사람이 무엇을 봐야 할지 모릅니다. 대신 그 한 장에 "그래서 무엇을 해야 하는가"를 문장 한 줄로 붙입니다. 엑셀 함수를 외우는 시간보다 이 문장을 쓰는 시간이 보고서의 품질을 바꿉니다.</p>
+        </div>
+
+        <div class="post-tags">
+          <span class="post-tag">#엑셀</span>
+          <span class="post-tag">#데이터분석</span>
+          <span class="post-tag">#구글시트</span>
+          <span class="post-tag">#업무효율</span>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div class="cta-title">기관·기업 맞춤형 AI 실무 교육이 필요하신가요?</div>
+            <div class="cta-sub">전북·전남권 출강과 커리큘럼 설계 · 평생교육원 정규 과정 안내</div>
+          </div>
+          <div class="cta-links">
+            <a class="cta-link" href="https://ai.re-frame.kr">리프레임 안내 보기</a>
+            <a class="cta-link cta-link-ghost" href="https://edu.re-frame.kr">평생교육원 과정 보기</a>
+          </div>
+        </div>
+
+        <nav class="more-posts" aria-label="다른 글">
+          <h2>다른 글</h2>
+          <ul class="more-list">
+            <li><a href="ai-security-3-rules.html"><span class="more-cat">AI 업무실무</span>공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'<span class="more-date">2026.12.15</span></a></li>
+            <li><a href="prompt-4-steps.html"><span class="more-cat">AI 업무실무</span>프롬프트는 네 칸이면 충분합니다 — 배경·목적·요청·출력형식<span class="more-date">2026.12.14</span></a></li>
+            <li><a href="report-draft-30min.html"><span class="more-cat">AI 업무실무</span>보고서 초안 30분 만에 끝내기 — 결재라인을 아는 AI에게 일 시키는 법<span class="more-date">2026.12.01</span></a></li>
+          </ul>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <strong>(주)리프레임</strong>
+        <span>·</span>
+        <span>대표 박선례</span>
+        <span>·</span>
+        <span>AI 교육·실무 블로그 Re:Frame Log</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://ai.re-frame.kr">ai.re-frame.kr</a>
+        <a href="https://edu.re-frame.kr">edu.re-frame.kr</a>
+        <a href="https://re-frame.kr">re-frame.kr</a>
+      </div>
+      <p class="footer-note">© 2026 Re:Frame. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>바이브코딩 앱에 개인정보를 넣지 않는 설계 — Re:Frame Log</title>
+  <meta name="description" content="만들기는 쉬운데, 실수는 대개 데이터에서 나옵니다. 앱을 만들 때 처음부터 정해 두어야 하는 세 가지 선." />
+  <meta name="author" content="박선례" />
+  <meta name="keywords" content="바이브코딩 보안, 개인정보, 웹앱 보안, AI 앱 설계, 공공기관 보안" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://blog.re-frame.kr/posts/vibe-coding-privacy.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Re:Frame Log" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="바이브코딩 앱에 개인정보를 넣지 않는 설계" />
+  <meta property="og:description" content="만들기는 쉬운데, 실수는 대개 데이터에서 나옵니다. 앱을 만들 때 처음부터 정해 두어야 하는 세 가지 선." />
+  <meta property="og:url" content="https://blog.re-frame.kr/posts/vibe-coding-privacy.html" />
+  <meta property="og:image" content="https://blog.re-frame.kr/assets/og-cover.png" />
+  <meta property="article:published_time" content="2026-10-22" />
+  <meta property="article:section" content="바이브코딩" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="바이브코딩 앱에 개인정보를 넣지 않는 설계" />
+  <meta name="twitter:description" content="만들기는 쉬운데, 실수는 대개 데이터에서 나옵니다. 앱을 만들 때 처음부터 정해 두어야 하는 세 가지 선." />
+  <meta name="twitter:image" content="https://blog.re-frame.kr/assets/og-cover.png" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Re:Frame Log RSS" href="../feed.xml" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "바이브코딩 앱에 개인정보를 넣지 않는 설계",
+    "description": "만들기는 쉬운데, 실수는 대개 데이터에서 나옵니다. 앱을 만들 때 처음부터 정해 두어야 하는 세 가지 선.",
+    "datePublished": "2026-10-22",
+    "dateModified": "2026-10-22",
+    "inLanguage": "ko-KR",
+    "articleSection": "바이브코딩",
+    "keywords": "바이브코딩 보안, 개인정보, 웹앱 보안, AI 앱 설계, 공공기관 보안",
+    "url": "https://blog.re-frame.kr/posts/vibe-coding-privacy.html",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://blog.re-frame.kr/posts/vibe-coding-privacy.html" },
+    "author": {
+      "@type": "Person",
+      "name": "박선례",
+      "jobTitle": "AI 활용 전문 강사",
+      "worksFor": { "@type": "Organization", "name": "(주)리프레임", "url": "https://re-frame.kr" }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "(주)리프레임",
+      "url": "https://re-frame.kr",
+      "founder": { "@type": "Person", "name": "박선례" }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Re:Frame Log", "item": "https://blog.re-frame.kr/" },
+      { "@type": "ListItem", "position": 2, "name": "바이브코딩", "item": "https://blog.re-frame.kr/" },
+      { "@type": "ListItem", "position": 3, "name": "바이브코딩 앱에 개인정보를 넣지 않는 설계" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="wrap">
+    <header class="masthead">
+      <a class="brand" href="../index.html" aria-label="Re:Frame Log 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E4D40" />
+          <path d="M9 23V9h6.4c2.5 0 4.1 1.4 4.1 3.6 0 1.7-1 2.9-2.5 3.3l3 4.6h-2.9l-2.7-4.3h-2.6V23H9Zm2.8-6.6h3.4c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-3.4v3.2Z" fill="#FAF9F6" />
+          <rect x="9" y="25" width="9" height="1.6" rx="0.8" fill="#B85D3B" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Re:Frame <span>Log</span></span>
+          <span class="brand-domain">blog.re-frame.kr</span>
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="바로가기">
+        <a class="nav-cta" href="https://ai.re-frame.kr">AI 교육 문의 →</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="back-row">
+        <a class="back-btn" href="../index.html">← 전체 글 목록으로</a>
+      </div>
+
+      <article class="article-shell">
+        <div class="hero-meta">
+          <span class="tag">바이브코딩</span>
+          <span>·</span>
+          <time datetime="2026-10-22">2026.10.22</time>
+          <span>·</span>
+          <span>읽기 5분</span>
+        </div>
+        <h1 class="article-title">바이브코딩 앱에 개인정보를 넣지 않는 설계</h1>
+
+        <div class="article-byline">
+          <div class="avatar" aria-hidden="true">선</div>
+          <div><strong>박선례</strong> · (주)리프레임 대표 · AI 활용 전문 강사</div>
+        </div>
+
+        <div class="prose">
+          <p>바이브코딩은 만드는 속도가 빠릅니다. 그런데 그 속도 때문에 위험한 순간이 있습니다. "이거 명단만 넣으면 바로 되네"에서 멈추지 않고 "명단을 넣는 화면도 만들어 줄래"로 넘어가는 순간입니다.</p>
+          <p>기술적으로는 됩니다. 하지만 개인정보가 들어간 웹앱을 담당자가 혼자 만들어 운영하는 것은 기관의 관리 체계 밖으로 데이터가 나가는 일입니다. 그래서 교육에서는 만들기 전에 <strong>설계 단계에서 세 가지 선</strong>을 긋습니다.</p>
+
+          <h2>선 하나: 저장하지 않는다</h2>
+          <p>가장 안전한 방식은 애초에 저장하지 않는 것입니다. 화면에서 입력을 받아 계산하거나 정리한 뒤 사라지게 합니다. 만족도 집계기, 명단 분류기, 계산 도구는 대부분 이 방식으로 충분합니다.</p>
+          <ul>
+            <li>입력값은 화면 메모리에만 두고, 새로 고치면 사라지게 합니다.</li>
+            <li>결과는 화면에 출력하고, 필요하면 사용자가 직접 복사해 자기 파일로 저장합니다.</li>
+            <li>서버에 아무것도 남기지 않습니다.</li>
+          </ul>
+          <p>"저장 기능이 없어서 불편한데요"라는 말이 나오면, 그 불편은 <strong>공식 시스템의 몫</strong>이라고 설명합니다. 교육에서 만든 도구가 공식 시스템을 대체하면 안 됩니다.</p>
+
+          <h2>선 두: 진짜 데이터로 테스트하지 않는다</h2>
+          <p>만들면서 테스트할 때 실제 명단을 붙여 넣는 경우가 많습니다. 이때 데이터가 화면에 남고, 배포하면 함께 올라갑니다. 처음부터 가짜 데이터를 쓰는 습관이 필요합니다.</p>
+          <ol>
+            <li>이름은 "홍길동1", 번호는 "010-0000-0001" 같은 임의값으로 만든 표를 준비합니다.</li>
+            <li>테스트에 쓴 표는 작업이 끝나면 삭제합니다.</li>
+            <li>배포 전에 화면을 캡처해 남은 데이터가 없는지 확인합니다.</li>
+          </ol>
+
+          <blockquote class="pull-quote">“만드는 데 3시간, 지우는 데 3초. 배포 전에 확인하는 습관이 그 3초를 만듭니다.”</blockquote>
+
+          <h2>선 세: 누가 무엇을 보는지 정한다</h2>
+          <p>여러 명이 쓰는 도구라면 접근 권한을 정해야 합니다. 다만 교육에서 만든 작은 도구에 정교한 권한 체계를 붙이는 것은 현실적이지 않습니다. 대신 <strong>권한이 필요한 도구는 만들지 않는</strong> 쪽을 권합니다.</p>
+          <ul>
+            <li>내부 직원만 봐야 하는 자료 → 기관의 기존 공유 시스템을 씁니다.</li>
+            <li>교육 참가자에게 배포하는 안내 → 개인정보 없는 공개 페이지로 만듭니다.</li>
+            <li>설문 응답 수집 → 기관이 허용한 공식 설문 도구를 우선 검토합니다.</li>
+          </ul>
+
+          <div class="callout">
+            <div class="callout-label">교육에서 함께 쓰는 문장</div>
+            <p>"이 도구에 이름이 들어갈까요?" 이 질문 하나로 설계가 바뀝니다. 이름이 들어가면 만들지 않거나, 이름 없이 만드는 방식으로 다시 설계합니다.</p>
+          </div>
+
+          <h2>보안을 말할 때 조심할 것</h2>
+          <p>보안 이야기를 겁주는 방식으로 하면 학습이 멈춥니다. "위험하니까 하지 마세요"가 아니라 <strong>"이 선 안에서는 마음껏 만드세요"</strong>로 말해야 실습이 이어집니다. 실제로 저장하지 않고, 진짜 데이터를 쓰지 않고, 공개 범위를 정하면 대부분의 사고는 일어나지 않습니다.</p>
+          <p>기관 보안 담당자와 이야기할 때도 이 세 가지를 기준으로 설명하면 논의가 짧아집니다. "무엇을 만드는가"보다 "무엇을 저장하지 않는가"를 먼저 말하는 편이 통합니다.</p>
+        </div>
+
+        <div class="post-tags">
+          <span class="post-tag">#AI보안</span>
+          <span class="post-tag">#개인정보</span>
+          <span class="post-tag">#바이브코딩</span>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div class="cta-title">기관·기업 맞춤형 AI 실무 교육이 필요하신가요?</div>
+            <div class="cta-sub">전북·전남권 출강과 커리큘럼 설계 · 평생교육원 정규 과정 안내</div>
+          </div>
+          <div class="cta-links">
+            <a class="cta-link" href="https://ai.re-frame.kr">리프레임 안내 보기</a>
+            <a class="cta-link cta-link-ghost" href="https://edu.re-frame.kr">평생교육원 과정 보기</a>
+          </div>
+        </div>
+
+        <nav class="more-posts" aria-label="다른 글">
+          <h2>다른 글</h2>
+          <ul class="more-list">
+            <li><a href="vibe-coding-workshop.html"><span class="more-cat">바이브코딩</span>비전공자도 2시간 만에 업무용 웹앱을 만드는 '바이브코딩' 수업 설계기<span class="more-date">2026.12.12</span></a></li>
+            <li><a href="vibe-coding-what-is.html"><span class="more-cat">바이브코딩</span>바이브코딩이 뭔가요 — 코드 없이 앱을 만든다는 것의 실제<span class="more-date">2026.12.10</span></a></li>
+            <li><a href="agent-build-first.html"><span class="more-cat">바이브코딩</span>첫 AI 에이전트 만들기 — 무엇을 맡기고 무엇을 남길까<span class="more-date">2026.12.05</span></a></li>
+          </ul>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <strong>(주)리프레임</strong>
+        <span>·</span>
+        <span>대표 박선례</span>
+        <span>·</span>
+        <span>AI 교육·실무 블로그 Re:Frame Log</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://ai.re-frame.kr">ai.re-frame.kr</a>
+        <a href="https://edu.re-frame.kr">edu.re-frame.kr</a>
+        <a href="https://re-frame.kr">re-frame.kr</a>
+      </div>
+      <p class="footer-note">© 2026 Re:Frame. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

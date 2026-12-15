@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>Gemini와 구글 워크스페이스로 문서·메일·일정 이어 붙이기 — Re:Frame Log</title>
+  <meta name="description" content="도구를 하나 더 배우는 것보다 이미 쓰는 문서·메일·시트에 AI를 붙이는 편이 빠릅니다. 연동이 되는 것과 안 되는 것, 기관에서 확인할 조건." />
+  <meta name="author" content="박선례" />
+  <meta name="keywords" content="Gemini, 구글 워크스페이스, AI 문서 자동화, 구글시트, 업무 연동, 리프레임" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://blog.re-frame.kr/posts/gemini-workspace-docs.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Re:Frame Log" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="Gemini와 구글 워크스페이스로 문서·메일·일정 이어 붙이기" />
+  <meta property="og:description" content="도구를 하나 더 배우는 것보다 이미 쓰는 문서·메일·시트에 AI를 붙이는 편이 빠릅니다. 연동이 되는 것과 안 되는 것, 기관에서 확인할 조건." />
+  <meta property="og:url" content="https://blog.re-frame.kr/posts/gemini-workspace-docs.html" />
+  <meta property="og:image" content="https://blog.re-frame.kr/assets/og-cover.png" />
+  <meta property="article:published_time" content="2026-10-27" />
+  <meta property="article:section" content="AI 업무실무" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gemini와 구글 워크스페이스로 문서·메일·일정 이어 붙이기" />
+  <meta name="twitter:description" content="도구를 하나 더 배우는 것보다 이미 쓰는 문서·메일·시트에 AI를 붙이는 편이 빠릅니다. 연동이 되는 것과 안 되는 것, 기관에서 확인할 조건." />
+  <meta name="twitter:image" content="https://blog.re-frame.kr/assets/og-cover.png" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Re:Frame Log RSS" href="../feed.xml" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Gemini와 구글 워크스페이스로 문서·메일·일정 이어 붙이기",
+    "description": "도구를 하나 더 배우는 것보다 이미 쓰는 문서·메일·시트에 AI를 붙이는 편이 빠릅니다. 연동이 되는 것과 안 되는 것, 기관에서 확인할 조건.",
+    "datePublished": "2026-10-27",
+    "dateModified": "2026-10-27",
+    "inLanguage": "ko-KR",
+    "articleSection": "AI 업무실무",
+    "keywords": "Gemini, 구글 워크스페이스, AI 문서 자동화, 구글시트, 업무 연동, 리프레임",
+    "url": "https://blog.re-frame.kr/posts/gemini-workspace-docs.html",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://blog.re-frame.kr/posts/gemini-workspace-docs.html" },
+    "author": {
+      "@type": "Person",
+      "name": "박선례",
+      "jobTitle": "AI 활용 전문 강사",
+      "worksFor": { "@type": "Organization", "name": "(주)리프레임", "url": "https://re-frame.kr" }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "(주)리프레임",
+      "url": "https://re-frame.kr",
+      "founder": { "@type": "Person", "name": "박선례" }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Re:Frame Log", "item": "https://blog.re-frame.kr/" },
+      { "@type": "ListItem", "position": 2, "name": "AI 업무실무", "item": "https://blog.re-frame.kr/" },
+      { "@type": "ListItem", "position": 3, "name": "Gemini와 구글 워크스페이스로 문서·메일·일정 이어 붙이기" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="wrap">
+    <header class="masthead">
+      <a class="brand" href="../index.html" aria-label="Re:Frame Log 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E4D40" />
+          <path d="M9 23V9h6.4c2.5 0 4.1 1.4 4.1 3.6 0 1.7-1 2.9-2.5 3.3l3 4.6h-2.9l-2.7-4.3h-2.6V23H9Zm2.8-6.6h3.4c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-3.4v3.2Z" fill="#FAF9F6" />
+          <rect x="9" y="25" width="9" height="1.6" rx="0.8" fill="#B85D3B" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Re:Frame <span>Log</span></span>
+          <span class="brand-domain">blog.re-frame.kr</span>
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="바로가기">
+        <a class="nav-cta" href="https://ai.re-frame.kr">AI 교육 문의 →</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="back-row">
+        <a class="back-btn" href="../index.html">← 전체 글 목록으로</a>
+      </div>
+
+      <article class="article-shell">
+        <div class="hero-meta">
+          <span class="tag">AI 업무실무</span>
+          <span>·</span>
+          <time datetime="2026-10-27">2026.10.27</time>
+          <span>·</span>
+          <span>읽기 5분</span>
+        </div>
+        <h1 class="article-title">Gemini와 구글 워크스페이스로 문서·메일·일정 이어 붙이기</h1>
+
+        <div class="article-byline">
+          <div class="avatar" aria-hidden="true">선</div>
+          <div><strong>박선례</strong> · (주)리프레임 대표 · AI 활용 전문 강사</div>
+        </div>
+
+        <div class="prose">
+          <p>"AI 도구를 새로 배워야 하나요?"라는 질문을 자주 받습니다. 답은 대개 "이미 쓰는 것에 붙이세요"입니다. 하루 종일 열어 두는 문서·메일·시트 안에서 AI가 움직이면, 도구를 하나 더 배우는 것보다 손에 붙는 속도가 빠릅니다.</p>
+          <p>구글 워크스페이스를 쓰는 기관이라면 Gemini를 문서·시트·메일에 연결하는 방식이 가장 현실적입니다. 다만 연동이 되는 부분과 안 되는 부분, 기관에서 확인해야 할 조건이 있습니다.</p>
+
+          <h2>연결하면 실제로 달라지는 세 가지</h2>
+          <ul>
+            <li><strong>문서</strong> — 초안과 요약, 문체 다듬기. 기존 문서를 열어 "이 문서를 3개 항목으로 요약하고, 결재용 문체로 고쳐 주세요"처럼 그 자리에서 시킵니다. 파일을 복사해 다른 창에 붙이는 과정이 사라집니다.</li>
+            <li><strong>시트</strong> — 표를 읽고 수식 초안을 만들거나, 열을 기준으로 분류합니다. 수식이 익숙하지 않아도 "이 두 열의 조건에 맞는 합계를 구하는 수식을 만들어 주세요"로 시작할 수 있습니다.</li>
+            <li><strong>메일</strong> — 받은 메일의 요약, 답장 초안, 일정 조율 문장. 반복해서 쓰는 안내 메일이라면 문장을 고정해 두고 상황만 바꿔 쓰는 편이 훨씬 빠릅니다.</li>
+          </ul>
+          <p>이 세 가지가 한 흐름으로 이어집니다. 회의 메모를 문서로 정리하고, 그 내용을 시트에 항목별로 옮기고, 담당자에게 메일로 보내는 일을 한 화면 안에서 처리합니다.</p>
+
+          <blockquote class="pull-quote">“도구를 늘리는 교육보다, 이미 쓰는 도구에 AI를 붙이는 교육이 오래 남습니다.”</blockquote>
+
+          <h2>기관에서 먼저 확인할 것</h2>
+          <p>개인 계정으로 되는 일과 기관 계정으로 되는 일이 다릅니다. 교육 전에 이 세 가지를 담당자와 확인합니다.</p>
+          <ol>
+            <li><strong>계정 종류</strong> — 기관 도메인 계정인지, 개인 계정인지. 관리자가 기능을 켜 두었는지에 따라 화면이 다릅니다.</li>
+            <li><strong>데이터 처리 조건</strong> — 입력한 내용이 학습에 쓰이는지, 보관 기간은 어떻게 되는지. 기관 보안 지침과 맞는지 확인합니다.</li>
+            <li><strong>파일 공유 범위</strong> — AI가 만든 문서를 공유할 때 권한이 어떻게 붙는지. 링크 공개 범위를 모르고 보냈다가 문제가 되는 경우가 실제로 있습니다.</li>
+          </ol>
+          <p>이 확인 없이 "그냥 켜면 됩니다"로 진행하면, 교육이 끝난 뒤 담당자가 보안 부서에서 막히는 일이 생깁니다. 그래서 저는 워크숍 첫 시간에 이 세 가지를 함께 확인하는 시간을 둡니다.</p>
+
+          <div class="callout">
+            <div class="callout-label">워크숍 실습 예시</div>
+            <p>지난 분기 회의록 3개를 넣고 ① 결정사항만 추출 ② 담당·기한이 비어 있는 항목 찾기 ③ 다음 분기 점검 항목 3개 제안 — 이 세 단계를 30분 안에 각자 자기 자료로 해 봅니다.</p>
+          </div>
+
+          <h2>연동이 안 될 때의 대안</h2>
+          <p>기관 계정에서 기능이 막혀 있거나, 보안상 외부 도구를 쓸 수 없는 경우도 많습니다. 그때는 두 가지로 우회합니다. 하나는 <strong>파일을 내려받아 별도 도구에 넣고 결과만 다시 붙이는 방식</strong>, 다른 하나는 <strong>문장 틀을 미리 만들어 두고 사람이 채우는 방식</strong>입니다. 두 번째가 의외로 효과가 좋습니다. AI 없이도 반복 문서의 품질이 올라가고, 나중에 AI를 쓸 수 있게 되면 그 틀을 그대로 프롬프트로 옮기면 됩니다.</p>
+        </div>
+
+        <div class="post-tags">
+          <span class="post-tag">#Gemini</span>
+          <span class="post-tag">#구글워크스페이스</span>
+          <span class="post-tag">#업무연동</span>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div class="cta-title">기관·기업 맞춤형 AI 실무 교육이 필요하신가요?</div>
+            <div class="cta-sub">전북·전남권 출강과 커리큘럼 설계 · 평생교육원 정규 과정 안내</div>
+          </div>
+          <div class="cta-links">
+            <a class="cta-link" href="https://ai.re-frame.kr">리프레임 안내 보기</a>
+            <a class="cta-link cta-link-ghost" href="https://edu.re-frame.kr">평생교육원 과정 보기</a>
+          </div>
+        </div>
+
+        <nav class="more-posts" aria-label="다른 글">
+          <h2>다른 글</h2>
+          <ul class="more-list">
+            <li><a href="ai-security-3-rules.html"><span class="more-cat">AI 업무실무</span>공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'<span class="more-date">2026.12.15</span></a></li>
+            <li><a href="prompt-4-steps.html"><span class="more-cat">AI 업무실무</span>프롬프트는 네 칸이면 충분합니다 — 배경·목적·요청·출력형식<span class="more-date">2026.12.14</span></a></li>
+            <li><a href="report-draft-30min.html"><span class="more-cat">AI 업무실무</span>보고서 초안 30분 만에 끝내기 — 결재라인을 아는 AI에게 일 시키는 법<span class="more-date">2026.12.01</span></a></li>
+          </ul>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <strong>(주)리프레임</strong>
+        <span>·</span>
+        <span>대표 박선례</span>
+        <span>·</span>
+        <span>AI 교육·실무 블로그 Re:Frame Log</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://ai.re-frame.kr">ai.re-frame.kr</a>
+        <a href="https://edu.re-frame.kr">edu.re-frame.kr</a>
+        <a href="https://re-frame.kr">re-frame.kr</a>
+      </div>
+      <p class="footer-note">© 2026 Re:Frame. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

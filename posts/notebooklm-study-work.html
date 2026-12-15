@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>NotebookLM으로 강의 준비와 자료 학습을 한 번에 — Re:Frame Log</title>
+  <meta name="description" content="자료를 넣고 질문하고 근거를 확인하는 방식이 왜 다른가. 강의 교안·정책 자료·회의 자료를 다루는 실무 순서와 한계." />
+  <meta name="author" content="박선례" />
+  <meta name="keywords" content="NotebookLM, 노트북LM, 자료 정리, 강의 준비, 근거 확인, AI 학습" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://blog.re-frame.kr/posts/notebooklm-study-work.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Re:Frame Log" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="NotebookLM으로 강의 준비와 자료 학습을 한 번에" />
+  <meta property="og:description" content="자료를 넣고 질문하고 근거를 확인하는 방식이 왜 다른가. 강의 교안·정책 자료·회의 자료를 다루는 실무 순서와 한계." />
+  <meta property="og:url" content="https://blog.re-frame.kr/posts/notebooklm-study-work.html" />
+  <meta property="og:image" content="https://blog.re-frame.kr/assets/og-cover.png" />
+  <meta property="article:published_time" content="2026-11-10" />
+  <meta property="article:section" content="AI 업무실무" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NotebookLM으로 강의 준비와 자료 학습을 한 번에" />
+  <meta name="twitter:description" content="자료를 넣고 질문하고 근거를 확인하는 방식이 왜 다른가. 강의 교안·정책 자료·회의 자료를 다루는 실무 순서와 한계." />
+  <meta name="twitter:image" content="https://blog.re-frame.kr/assets/og-cover.png" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Re:Frame Log RSS" href="../feed.xml" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "NotebookLM으로 강의 준비와 자료 학습을 한 번에",
+    "description": "자료를 넣고 질문하고 근거를 확인하는 방식이 왜 다른가. 강의 교안·정책 자료·회의 자료를 다루는 실무 순서와 한계.",
+    "datePublished": "2026-11-10",
+    "dateModified": "2026-11-10",
+    "inLanguage": "ko-KR",
+    "articleSection": "AI 업무실무",
+    "keywords": "NotebookLM, 노트북LM, 자료 정리, 강의 준비, 근거 확인, AI 학습",
+    "url": "https://blog.re-frame.kr/posts/notebooklm-study-work.html",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://blog.re-frame.kr/posts/notebooklm-study-work.html" },
+    "author": {
+      "@type": "Person",
+      "name": "박선례",
+      "jobTitle": "AI 활용 전문 강사",
+      "worksFor": { "@type": "Organization", "name": "(주)리프레임", "url": "https://re-frame.kr" }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "(주)리프레임",
+      "url": "https://re-frame.kr",
+      "founder": { "@type": "Person", "name": "박선례" }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Re:Frame Log", "item": "https://blog.re-frame.kr/" },
+      { "@type": "ListItem", "position": 2, "name": "AI 업무실무", "item": "https://blog.re-frame.kr/" },
+      { "@type": "ListItem", "position": 3, "name": "NotebookLM으로 강의 준비와 자료 학습을 한 번에" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="wrap">
+    <header class="masthead">
+      <a class="brand" href="../index.html" aria-label="Re:Frame Log 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E4D40" />
+          <path d="M9 23V9h6.4c2.5 0 4.1 1.4 4.1 3.6 0 1.7-1 2.9-2.5 3.3l3 4.6h-2.9l-2.7-4.3h-2.6V23H9Zm2.8-6.6h3.4c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-3.4v3.2Z" fill="#FAF9F6" />
+          <rect x="9" y="25" width="9" height="1.6" rx="0.8" fill="#B85D3B" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Re:Frame <span>Log</span></span>
+          <span class="brand-domain">blog.re-frame.kr</span>
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="바로가기">
+        <a class="nav-cta" href="https://ai.re-frame.kr">AI 교육 문의 →</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="back-row">
+        <a class="back-btn" href="../index.html">← 전체 글 목록으로</a>
+      </div>
+
+      <article class="article-shell">
+        <div class="hero-meta">
+          <span class="tag">AI 업무실무</span>
+          <span>·</span>
+          <time datetime="2026-11-10">2026.11.10</time>
+          <span>·</span>
+          <span>읽기 5분</span>
+        </div>
+        <h1 class="article-title">NotebookLM으로 강의 준비와 자료 학습을 한 번에</h1>
+
+        <div class="article-byline">
+          <div class="avatar" aria-hidden="true">선</div>
+          <div><strong>박선례</strong> · (주)리프레임 대표 · AI 활용 전문 강사</div>
+        </div>
+
+        <div class="prose">
+          <p>강의 준비는 자료를 모으는 일과 자료를 이해하는 일, 두 가지로 나뉩니다. AI는 첫 번째를 확실히 줄여 줍니다. 문제는 두 번째입니다. 자료를 넣고 답을 받으면 이해한 느낌이 들지만, 실제로 설명하려고 하면 말이 막히는 순간이 옵니다.</p>
+          <p>그래서 요즘은 자료를 넣는 도구를 '정리 도구'가 아니라 <strong>확인 도구</strong>로 씁니다. 대표적으로 쓰는 것이 NotebookLM입니다. 여러 문서를 넣고 그 안에서만 답하게 하는 방식이 실무에서 특히 유용합니다.</p>
+
+          <h2>일반 챗봇과 무엇이 다른가</h2>
+          <p>가장 큰 차이는 <strong>근거를 보여 준다는 점</strong>입니다. 답을 받으면 어느 문서의 어느 부분에서 나왔는지 함께 표시됩니다. 기관 자료나 정책 문서를 다룰 때 이 기능이 결정적입니다. 답이 맞는지 확인하는 시간이 줄고, 틀렸을 때 어디가 틀렸는지 바로 보입니다.</p>
+          <ul>
+            <li>여러 개의 긴 문서를 한 번에 넣고 서로 비교할 수 있습니다.</li>
+            <li>넣지 않은 내용은 답하지 않도록 범위가 제한됩니다.</li>
+            <li>요약·목차·질문 목록을 문서 기반으로 만들 수 있습니다.</li>
+          </ul>
+          <p>반대로 실시간 정보나 최신 뉴스에는 약합니다. 넣은 자료 밖의 내용은 모릅니다. 이 한계를 알고 쓰면 오히려 신뢰가 높아집니다.</p>
+
+          <h2>강의 준비에 쓰는 순서</h2>
+          <ol>
+            <li><strong>자료를 모아 한곳에 넣습니다</strong> — 정책 문서, 보도자료, 통계, 지난 강의 교안. 파일 이름을 알아보기 쉽게 바꿔 두면 나중에 근거를 찾기 쉽습니다.</li>
+            <li><strong>먼저 요약을 시킵니다</strong> — "각 문서의 핵심 주장 3개와, 서로 어긋나는 부분을 표로 정리해 주세요." 문서 간 차이를 드러내는 것이 핵심입니다.</li>
+            <li><strong>예상 질문을 만듭니다</strong> — "이 자료를 처음 접하는 공무원이 물을 질문 10개와, 자료에 근거한 답을 만들어 주세요." 수업에서 받을 질문의 절반은 여기서 나옵니다.</li>
+            <li><strong>내 설명을 검증합니다</strong> — "제가 이렇게 설명하려 합니다: (내 문장). 자료와 어긋나는 부분을 지적해 주세요."</li>
+          </ol>
+          <p>4번이 이 도구의 진짜 쓰임입니다. 남의 자료를 요약하는 것으로는 실력이 늘지 않지만, 내 설명을 자료와 대조하면 틀린 부분이 드러납니다.</p>
+
+          <blockquote class="pull-quote">“AI가 알려준 것을 내가 정말 알고 있는지는, 남에게 설명해 보는 순간 드러납니다.”</blockquote>
+
+          <div class="callout">
+            <div class="callout-label">실무 체크</div>
+            <p>기관 자료를 넣을 때는 공개 자료인지 먼저 확인합니다. 내부 문서·개인정보가 담긴 파일은 넣지 않습니다. 계정의 학습 데이터 활용 설정도 함께 확인해 두세요.</p>
+          </div>
+
+          <h2>수업 자료로도 그대로 쓸 수 있습니다</h2>
+          <p>참가자에게 자료를 미리 보내고 "이 자료를 바탕으로 질문 3개를 만들어 오세요"라는 과제를 내는 방식도 씁니다. 수업 시간에는 그 질문으로 시작합니다. 준비해 온 사람과 아닌 사람의 차이가 크지 않으면서도, 자료를 읽고 오는 경험이 남습니다.</p>
+          <p>정리 도구로 쓰면 편하고, 확인 도구로 쓰면 남습니다. 같은 도구라도 어느 쪽으로 쓰느냐가 교육의 결과를 가릅니다.</p>
+        </div>
+
+        <div class="post-tags">
+          <span class="post-tag">#NotebookLM</span>
+          <span class="post-tag">#자료정리</span>
+          <span class="post-tag">#강의준비</span>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div class="cta-title">기관·기업 맞춤형 AI 실무 교육이 필요하신가요?</div>
+            <div class="cta-sub">전북·전남권 출강과 커리큘럼 설계 · 평생교육원 정규 과정 안내</div>
+          </div>
+          <div class="cta-links">
+            <a class="cta-link" href="https://ai.re-frame.kr">리프레임 안내 보기</a>
+            <a class="cta-link cta-link-ghost" href="https://edu.re-frame.kr">평생교육원 과정 보기</a>
+          </div>
+        </div>
+
+        <nav class="more-posts" aria-label="다른 글">
+          <h2>다른 글</h2>
+          <ul class="more-list">
+            <li><a href="ai-security-3-rules.html"><span class="more-cat">AI 업무실무</span>공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'<span class="more-date">2026.12.15</span></a></li>
+            <li><a href="prompt-4-steps.html"><span class="more-cat">AI 업무실무</span>프롬프트는 네 칸이면 충분합니다 — 배경·목적·요청·출력형식<span class="more-date">2026.12.14</span></a></li>
+            <li><a href="report-draft-30min.html"><span class="more-cat">AI 업무실무</span>보고서 초안 30분 만에 끝내기 — 결재라인을 아는 AI에게 일 시키는 법<span class="more-date">2026.12.01</span></a></li>
+          </ul>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <strong>(주)리프레임</strong>
+        <span>·</span>
+        <span>대표 박선례</span>
+        <span>·</span>
+        <span>AI 교육·실무 블로그 Re:Frame Log</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://ai.re-frame.kr">ai.re-frame.kr</a>
+        <a href="https://edu.re-frame.kr">edu.re-frame.kr</a>
+        <a href="https://re-frame.kr">re-frame.kr</a>
+      </div>
+      <p class="footer-note">© 2026 Re:Frame. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

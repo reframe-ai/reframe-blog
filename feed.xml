@@ -8,12 +8,36 @@
     <atom:link href="https://blog.re-frame.kr/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0900</lastBuildDate>
     <item>
+      <title>오늘 열린 '모두의 AI' — 배움의 창구는 결국 사람 곁에 있습니다</title>
+      <link>https://blog.re-frame.kr/posts/everyone-ai-launch.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/everyone-ai-launch.html</guid>
+      <category>교육칼럼</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>전 국민 무료 AI 서비스가 12월 15일 문을 열었습니다. 무엇이 가능해졌고, 평생학습 현장에서는 무엇이 달라지는지 정리했습니다.</description>
+    </item>
+    <item>
       <title>공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'</title>
       <link>https://blog.re-frame.kr/posts/ai-security-3-rules.html</link>
       <guid isPermaLink="true">https://blog.re-frame.kr/posts/ai-security-3-rules.html</guid>
       <category>AI 업무실무</category>
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
-      <description>도구 사용법보다 먼저 익혀야 할 것은 '무엇을 넣지 말아야 하는가'입니다. 실제 기관 출강 현장에서 가장 반응이 좋았던 실무 보안 체크리스트.</description>
+      <description>도구 사용법보다 먼저 익혀야 할 것은 '무엇을 넣지 말아야 하는가'입니다. 실제 기관 출강 현장에서 가장 반응이 좋았던 AI 보안 실무 체크리스트 3가지.</description>
+    </item>
+    <item>
+      <title>프롬프트는 네 칸이면 충분합니다 — 배경·목적·요청·출력형식</title>
+      <link>https://blog.re-frame.kr/posts/prompt-4-steps.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/prompt-4-steps.html</guid>
+      <category>AI 업무실무</category>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>도구를 바꿔도 결과가 달라지지 않는 이유는 질문의 구조에 있습니다. 기관·기업 교육에서 매번 쓰는 4칸 프롬프트 설계법과 실패를 줄이는 보정 문장.</description>
+    </item>
+    <item>
+      <title>AI 구독료도 교육 격차가 됩니다 — 무료와 유료 사이의 배움</title>
+      <link>https://blog.re-frame.kr/posts/ai-subscription-gap.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/ai-subscription-gap.html</guid>
+      <category>교육칼럼</category>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>대학생 AI 공동구독 지원이 예고됐습니다. 그런데 대학 밖 성인 학습자는 어디에서 시작해야 할까요.</description>
     </item>
     <item>
       <title>비전공자도 2시간 만에 업무용 웹앱을 만드는 '바이브코딩' 수업 설계기</title>
@@ -24,6 +48,30 @@
       <description>코드를 한 줄도 외우지 않고, 내가 필요한 행정 도구를 대화로 기획해 배포까지 마친 3시간 워크숍 기록.</description>
     </item>
     <item>
+      <title>기관 담당자를 위한 출강 준비 체크리스트 — 문의부터 결과보고까지</title>
+      <link>https://blog.re-frame.kr/posts/institution-training-checklist.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/institution-training-checklist.html</guid>
+      <category>강의현장</category>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>교육을 맡기기 전에 확인하면 좋은 것들을 순서대로 정리했습니다. 준비가 줄면 교육의 질이 올라갑니다.</description>
+    </item>
+    <item>
+      <title>바이브코딩이 뭔가요 — 코드 없이 앱을 만든다는 것의 실제</title>
+      <link>https://blog.re-frame.kr/posts/vibe-coding-what-is.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/vibe-coding-what-is.html</guid>
+      <category>바이브코딩</category>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+      <description>유행어로만 남기 아까운 개념입니다. 무엇이 가능하고 무엇이 안 되는지, 처음 시작할 때 무엇부터 만들면 좋은지 실제 순서로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>문해교사에게 AI를 가르칠 때 조심해야 할 것</title>
+      <link>https://blog.re-frame.kr/posts/literacy-teacher-ai.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/literacy-teacher-ai.html</guid>
+      <category>강의현장</category>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      <description>배움의 출발선에 서 있는 학습자를 가르치는 분들에게 AI를 전할 때, 무엇을 먼저 말하고 무엇을 미뤄야 하는지.</description>
+    </item>
+    <item>
       <title>전북 지역 기관 출강 400시간, 성인 학습자의 속도가 가르쳐 준 것</title>
       <link>https://blog.re-frame.kr/posts/jeonbuk-400-hours.html</link>
       <guid isPermaLink="true">https://blog.re-frame.kr/posts/jeonbuk-400-hours.html</guid>
@@ -32,12 +80,188 @@
       <description>빠른 기능 시연보다 천천히 따라오며 '나도 되네'를 경험하는 10분의 차이가 교육의 성패를 가릅니다.</description>
     </item>
     <item>
+      <title>2027년 전북 교원 AI 연수, 무엇이 달라지나</title>
+      <link>https://blog.re-frame.kr/posts/jeonbuk-teacher-ai-2027.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/jeonbuk-teacher-ai-2027.html</guid>
+      <category>교육칼럼</category>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+      <description>기본·심화 2단계, 20명 안팎 소규모 실습, 강사 인력풀 통합 관리. 발표된 연수 체계를 현장의 눈으로 읽었습니다.</description>
+    </item>
+    <item>
+      <title>첫 AI 에이전트 만들기 — 무엇을 맡기고 무엇을 남길까</title>
+      <link>https://blog.re-frame.kr/posts/agent-build-first.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/agent-build-first.html</guid>
+      <category>바이브코딩</category>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
+      <description>에이전트는 대단한 시스템이 아닙니다. 반복 업무 하나를 정해 말로 절차를 적는 것에서 시작합니다. 위임의 경계를 정하는 방법.</description>
+    </item>
+    <item>
       <title>AI 활용 능력을 넘어 문해력으로 — 수업에서 질문을 바꾸는 법</title>
       <link>https://blog.re-frame.kr/posts/ai-literacy-questions.html</link>
       <guid isPermaLink="true">https://blog.re-frame.kr/posts/ai-literacy-questions.html</guid>
       <category>교육칼럼</category>
       <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
       <description>같은 AI를 쓰더라도 어떤 질문을 던지느냐에 따라 결과의 깊이가 달라집니다. 4단계 질문 설계 프레임워크.</description>
+    </item>
+    <item>
+      <title>AI가 채점을 돕는 시대, 평가는 무엇을 재야 하나</title>
+      <link>https://blog.re-frame.kr/posts/ai-evaluation-essay-grading.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/ai-evaluation-essay-grading.html</guid>
+      <category>교육칼럼</category>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+      <description>서·논술형 평가에 AI 채점 보조가 들어옵니다. 채점이 빨라질수록 더 중요해지는 것을 정리했습니다.</description>
+    </item>
+    <item>
+      <title>보고서 초안 30분 만에 끝내기 — 결재라인을 아는 AI에게 일 시키는 법</title>
+      <link>https://blog.re-frame.kr/posts/report-draft-30min.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/report-draft-30min.html</guid>
+      <category>AI 업무실무</category>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+      <description>보고서가 늦어지는 이유는 문장력이 아니라 재료 정리입니다. 공공기관·기업 실무에서 통한 초안 작성 순서와 반드시 사람이 다시 쓰는 구간.</description>
+    </item>
+    <item>
+      <title>신청서 취합·명단 정리, 현장에서 만든 작은 웹앱 이야기</title>
+      <link>https://blog.re-frame.kr/posts/vibe-coding-admin-tool.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/vibe-coding-admin-tool.html</guid>
+      <category>바이브코딩</category>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+      <description>큰 시스템 없이도 사라지는 반복 업무가 있습니다. 공공기관·평생학습 현장에서 실제로 필요했던 도구 5가지와 만드는 순서.</description>
+    </item>
+    <item>
+      <title>엑셀 정리, 함수 대신 말로 — 데이터 정리와 분석을 AI에게 맡기는 순서</title>
+      <link>https://blog.re-frame.kr/posts/ai-excel-data-clean.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/ai-excel-data-clean.html</guid>
+      <category>AI 업무실무</category>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
+      <description>SUMIF를 외우지 않아도 됩니다. 표를 AI가 읽을 수 있는 형태로 넘기고, 검증 가능한 결과를 받아오는 4단계와 흔한 함정.</description>
+    </item>
+    <item>
+      <title>아이든(AIEP)과 교실의 AI — 플랫폼이 바뀌면 수업이 바뀔까</title>
+      <link>https://blog.re-frame.kr/posts/aiep-platform-classroom.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/aiep-platform-classroom.html</guid>
+      <category>교육칼럼</category>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+      <description>전북형 AI 플랫폼을 중심으로 계정이 통합되고 있습니다. 플랫폼 변화가 수업과 연수에 무엇을 남기는지 짚어 봅니다.</description>
+    </item>
+    <item>
+      <title>50+ 인생학교에서 배운 것 — 4060 학습자에게 통하는 AI 수업</title>
+      <link>https://blog.re-frame.kr/posts/iksan-50plus-senior.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/iksan-50plus-senior.html</guid>
+      <category>강의현장</category>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
+      <description>익산시평생학습관에서 만난 중장년 학습자들. 기능을 줄이고 경험을 늘리는 방식이 왜 효과가 있었는지 정리했습니다.</description>
+    </item>
+    <item>
+      <title>교사가 만드는 교실 도구 — 학습지·퀴즈·피드백 앱 설계</title>
+      <link>https://blog.re-frame.kr/posts/vibe-coding-teacher-tool.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/vibe-coding-teacher-tool.html</guid>
+      <category>바이브코딩</category>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 +0900</pubDate>
+      <description>수업 자료를 만드는 일과 학생 반응을 모으는 일, 둘 다 작은 웹앱으로 해결할 수 있습니다. 교원 연수에서 다루는 세 가지 도구 설계안.</description>
+    </item>
+    <item>
+      <title>매주 반복하는 그 업무, 노코드로 30분 만에 자동화하기</title>
+      <link>https://blog.re-frame.kr/posts/nocode-automation-repeat.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/nocode-automation-repeat.html</guid>
+      <category>AI 업무실무</category>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 +0900</pubDate>
+      <description>자동화는 큰 시스템이 아니라 작은 반복에서 시작합니다. 무엇부터 자동화할지 고르는 기준과, 실패해도 원래대로 돌아오는 안전한 설계.</description>
+    </item>
+    <item>
+      <title>조달청 임직원 AI 교육 — 규정과 실무 사이에서 통한 것</title>
+      <link>https://blog.re-frame.kr/posts/joongbu-procurement.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/joongbu-procurement.html</guid>
+      <category>강의현장</category>
+      <pubDate>Fri, 13 Nov 2026 09:00:00 +0900</pubDate>
+      <description>보안이 엄격하고 문서가 많은 조직에서 AI 교육을 설계할 때 무엇을 예시로 삼아야 하는지. 전북지방조달청 교육에서 정한 기준.</description>
+    </item>
+    <item>
+      <title>늦은 배움은 없습니다 — 중장년 학습자를 위한 AI 수업 설계 원칙</title>
+      <link>https://blog.re-frame.kr/posts/adult-learning-speed.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/adult-learning-speed.html</guid>
+      <category>교육칼럼</category>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 +0900</pubDate>
+      <description>성인 학습자는 기능을 배우러 오지 않습니다. 쓸 수 있다는 확신을 가지러 옵니다. 다섯 가지 설계 원칙으로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>NotebookLM으로 강의 준비와 자료 학습을 한 번에</title>
+      <link>https://blog.re-frame.kr/posts/notebooklm-study-work.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/notebooklm-study-work.html</guid>
+      <category>AI 업무실무</category>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 +0900</pubDate>
+      <description>자료를 넣고 질문하고 근거를 확인하는 방식이 왜 다른가. 강의 교안·정책 자료·회의 자료를 다루는 실무 순서와 한계.</description>
+    </item>
+    <item>
+      <title>대학 캠퍼스의 AI 교육 — 교직원·학생·지역민을 나눠 설계하는 법</title>
+      <link>https://blog.re-frame.kr/posts/university-ai-courses.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/university-ai-courses.html</guid>
+      <category>강의현장</category>
+      <pubDate>Fri, 06 Nov 2026 09:00:00 +0900</pubDate>
+      <description>같은 캠퍼스 안에서도 대상에 따라 요구가 다릅니다. 대학 산학협력단·평생교육원 과정에서 배운 구분의 기준.</description>
+    </item>
+    <item>
+      <title>만든 앱을 링크로 배포하기 — 공개 범위와 주소 관리</title>
+      <link>https://blog.re-frame.kr/posts/vibe-coding-deploy.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/vibe-coding-deploy.html</guid>
+      <category>바이브코딩</category>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 +0900</pubDate>
+      <description>만드는 것보다 어려운 것이 배포입니다. 링크를 어떻게 만들고, 누구에게 열고, 언제 닫을지. 처음 배포할 때 알아야 할 것들.</description>
+    </item>
+    <item>
+      <title>32시간 과정을 설계하며 — 순창군 맞춤형 직업교육훈련</title>
+      <link>https://blog.re-frame.kr/posts/sunchang-32hours.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/sunchang-32hours.html</guid>
+      <category>강의현장</category>
+      <pubDate>Thu, 29 Oct 2026 09:00:00 +0900</pubDate>
+      <description>하루 특강과 32시간 과정은 완전히 다른 교육입니다. 긴 과정에서 무엇을 반복하고 무엇을 쌓아 올리는지.</description>
+    </item>
+    <item>
+      <title>Gemini와 구글 워크스페이스로 문서·메일·일정 이어 붙이기</title>
+      <link>https://blog.re-frame.kr/posts/gemini-workspace-docs.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/gemini-workspace-docs.html</guid>
+      <category>AI 업무실무</category>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+      <description>도구를 하나 더 배우는 것보다 이미 쓰는 문서·메일·시트에 AI를 붙이는 편이 빠릅니다. 연동이 되는 것과 안 되는 것, 기관에서 확인할 조건.</description>
+    </item>
+    <item>
+      <title>바이브코딩 앱에 개인정보를 넣지 않는 설계</title>
+      <link>https://blog.re-frame.kr/posts/vibe-coding-privacy.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/vibe-coding-privacy.html</guid>
+      <category>바이브코딩</category>
+      <pubDate>Thu, 22 Oct 2026 09:00:00 +0900</pubDate>
+      <description>만들기는 쉬운데, 실수는 대개 데이터에서 나옵니다. 앱을 만들 때 처음부터 정해 두어야 하는 세 가지 선.</description>
+    </item>
+    <item>
+      <title>도구 교육을 넘어 — AI 리터러시를 수업의 중심에 두는 이유</title>
+      <link>https://blog.re-frame.kr/posts/ai-literacy-beyond-tools.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/ai-literacy-beyond-tools.html</guid>
+      <category>교육칼럼</category>
+      <pubDate>Tue, 20 Oct 2026 09:00:00 +0900</pubDate>
+      <description>도구는 석 달이면 바뀝니다. 남는 것을 가르치려면 무엇을 중심에 두어야 하는지, 세계의 교육과정 흐름과 함께 정리했습니다.</description>
+    </item>
+    <item>
+      <title>바이브코딩 수업은 3단계로 설계합니다 — 실패하지 않는 워크숍 구성</title>
+      <link>https://blog.re-frame.kr/posts/vibe-coding-curriculum.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/vibe-coding-curriculum.html</guid>
+      <category>바이브코딩</category>
+      <pubDate>Thu, 15 Oct 2026 09:00:00 +0900</pubDate>
+      <description>2시간 안에 결과물을 손에 쥐게 하려면 무엇을 빼야 할까. 기관·학교 연수에서 검증한 바이브코딩 워크숍 설계안.</description>
+    </item>
+    <item>
+      <title>회의록·공문 초안, AI에게 맡겨도 되는 부분과 안 되는 부분</title>
+      <link>https://blog.re-frame.kr/posts/ai-meeting-minutes.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/ai-meeting-minutes.html</guid>
+      <category>AI 업무실무</category>
+      <pubDate>Tue, 13 Oct 2026 09:00:00 +0900</pubDate>
+      <description>요약은 맡기고 판단은 남깁니다. 회의록과 공문에서 AI가 잘하는 구간, 사람이 반드시 다시 봐야 하는 구간을 나눠 정리했습니다.</description>
+    </item>
+    <item>
+      <title>영상 한 편도 못 만들어본 분들이 이틀 만에 — 순천제일대 안전 영상 교육 4일</title>
+      <link>https://blog.re-frame.kr/posts/suncheon-safety-video.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/suncheon-safety-video.html</guid>
+      <category>강의현장</category>
+      <pubDate>Tue, 06 Oct 2026 09:00:00 +0900</pubDate>
+      <description>지역민과 자원봉사자 50명, 나흘간의 생성형 AI 영상 제작 교육. 무엇을 먼저 가르쳤고 무엇을 포기했는지, 현장의 순서를 그대로 정리했습니다.</description>
     </item>
   </channel>
 </rss>

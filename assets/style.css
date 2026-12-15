@@ -525,6 +525,12 @@ img, svg { max-width: 100%; }
 }
 .cta-title { font-size: 15.5px; font-weight: 700; margin-bottom: 3px; }
 .cta-sub { font-size: 13.5px; color: var(--ink-2); }
+.cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
 .cta-link {
   background: var(--accent);
   color: #fff;
@@ -537,6 +543,14 @@ img, svg { max-width: 100%; }
 }
 @media (prefers-color-scheme: dark) {
   .cta-link { color: #10201C; }
+}
+.cta-link-ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  .cta-link-ghost { color: var(--accent); background: transparent; }
 }
 
 /* More posts */

@@ -17,7 +17,12 @@
 │  ├─ vibe-coding-workshop.html
 │  ├─ jeonbuk-400-hours.html
 │  ├─ ai-literacy-questions.html
+│  ├─ (신규 28편)
 │  └─ _template.html       # 새 글 템플릿 (robots.txt로 크롤링 차단)
+├─ tools/                  # 글 대량 생성기
+│  ├─ generate.py          # 메타데이터 + 본문 → 글 페이지·posts.json·index.html 카드
+│  ├─ meta_*.py            # 글 메타데이터(제목·설명·카테고리·날짜·태그·CTA)
+│  └─ bodies/<slug>.html   # 본문(<div class="prose"> 안쪽만)
 ├─ assets/
 │  ├─ style.css            # 전체 디자인(라이트/다크, 반응형)
 │  ├─ favicon.svg
@@ -34,6 +39,25 @@
 ```
 
 ## 새 글 추가하기 (3단계)
+
+> 여러 편을 한꺼번에 넣거나 카드 목록을 자동으로 맞추려면 아래 `tools/` 방식을 권합니다.
+
+### 방법 A — 생성기 사용 (권장)
+
+1. `tools/meta_*.py` 의 `ARTICLES` 목록에 항목을 추가합니다
+   (`slug`, `title`, `desc`, `category`, `date`, `read`, `keywords`, `tags`, `cta`, `thumb`).
+   - `cta`: `edu`(실무·커리큘럼·강의 글 → ai.re-frame.kr + edu.re-frame.kr) /
+     `news`(정보·트렌드·정책 글 → re-frame.kr). 관련 기사가 있으면 `news=(url, 라벨)`도 넣습니다.
+2. `tools/bodies/<slug>.html` 에 본문을 씁니다 (`<div class="prose">` 안쪽만).
+3. 아래를 실행합니다.
+
+```bash
+python3 tools/generate.py && python3 build.py
+```
+
+글 페이지, `posts.json`, `index.html` 카드·JSON-LD, `sitemap.xml`, `feed.xml` 이 한 번에 갱신됩니다.
+
+### 방법 B — 템플릿 복사
 
 1. **글 파일 만들기**
    `posts/_template.html` 을 복사해 `posts/<영문-슬러그>.html` 로 저장하고, 파일 안의
