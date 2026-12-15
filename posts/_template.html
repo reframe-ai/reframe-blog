@@ -1,0 +1,170 @@
+<!doctype html>
+<!--
+  Re:Frame Log 글 템플릿
+  사용법: 이 파일을 posts/<slug>.html 로 복사한 뒤 아래 {{...}} 값을 모두 바꿔 주세요.
+  ({{SLUG}}, {{TITLE}}, {{DESCRIPTION}}, {{CATEGORY}}, {{DATE}}, {{DATE_DOT}}, {{READ}}, {{KEYWORDS}})
+  그다음 posts.json 에 항목을 추가하고 `python3 build.py` 를 실행하면 sitemap.xml·feed.xml 이 갱신됩니다.
+  마지막으로 index.html 의 카드 목록에 <a class="card" ...> 를 하나 추가하세요.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>{{TITLE}} — Re:Frame Log</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <meta name="author" content="박선례" />
+  <meta name="keywords" content="{{KEYWORDS}}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://reframe-ai.github.io/reframe-blog/posts/{{SLUG}}.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Re:Frame Log" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:url" content="https://reframe-ai.github.io/reframe-blog/posts/{{SLUG}}.html" />
+  <meta property="og:image" content="https://reframe-ai.github.io/reframe-blog/assets/og-cover.png" />
+  <meta property="article:published_time" content="{{DATE}}" />
+  <meta property="article:section" content="{{CATEGORY}}" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{TITLE}}" />
+  <meta name="twitter:description" content="{{DESCRIPTION}}" />
+  <meta name="twitter:image" content="https://reframe-ai.github.io/reframe-blog/assets/og-cover.png" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Re:Frame Log RSS" href="../feed.xml" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{TITLE}}",
+    "description": "{{DESCRIPTION}}",
+    "datePublished": "{{DATE}}",
+    "dateModified": "{{DATE}}",
+    "inLanguage": "ko-KR",
+    "articleSection": "{{CATEGORY}}",
+    "keywords": "{{KEYWORDS}}",
+    "url": "https://reframe-ai.github.io/reframe-blog/posts/{{SLUG}}.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://reframe-ai.github.io/reframe-blog/posts/{{SLUG}}.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "박선례",
+      "jobTitle": "AI 활용 전문 강사",
+      "worksFor": { "@type": "Organization", "name": "(주)리프레임", "url": "https://re-frame.kr" }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "(주)리프레임",
+      "url": "https://re-frame.kr",
+      "founder": { "@type": "Person", "name": "박선례" }
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="wrap">
+    <header class="masthead">
+      <a class="brand" href="../index.html" aria-label="Re:Frame Log 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E4D40" />
+          <path d="M9 23V9h6.4c2.5 0 4.1 1.4 4.1 3.6 0 1.7-1 2.9-2.5 3.3l3 4.6h-2.9l-2.7-4.3h-2.6V23H9Zm2.8-6.6h3.4c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-3.4v3.2Z" fill="#FAF9F6" />
+          <rect x="9" y="25" width="9" height="1.6" rx="0.8" fill="#B85D3B" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Re:Frame <span>Log</span></span>
+          <span class="brand-domain">blog.re-frame.kr</span>
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="바로가기">
+        <a class="nav-cta" href="https://ai.re-frame.kr">AI 교육 문의 →</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="back-row">
+        <a class="back-btn" href="../index.html">← 전체 글 목록으로</a>
+      </div>
+
+      <article class="article-shell">
+        <div class="hero-meta">
+          <span class="tag">{{CATEGORY}}</span>
+          <span>·</span>
+          <time datetime="{{DATE}}">{{DATE_DOT}}</time>
+          <span>·</span>
+          <span>읽기 {{READ}}</span>
+        </div>
+        <h1 class="article-title">{{TITLE}}</h1>
+
+        <div class="article-byline">
+          <div class="avatar" aria-hidden="true">선</div>
+          <div><strong>박선례</strong> · (주)리프레임 대표 · AI 활용 전문 강사</div>
+        </div>
+
+        <div class="prose">
+          <p>첫 문단을 여기에 씁니다.</p>
+
+          <h2>소제목</h2>
+          <p>본문 문단.</p>
+
+          <blockquote class="pull-quote">“독자가 기억할 한 문장을 여기에.”</blockquote>
+
+          <div class="callout">
+            <div class="callout-label">강의 현장 핵심 요약</div>
+            <p>강조하고 싶은 짧은 내용.</p>
+          </div>
+        </div>
+
+        <div class="post-tags">
+          <span class="post-tag">#태그1</span>
+          <span class="post-tag">#태그2</span>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div class="cta-title">기관·기업 맞춤형 AI 실무 교육이 필요하신가요?</div>
+            <div class="cta-sub">전북·전남·충청권 출강 및 커리큘럼 설계 문의</div>
+          </div>
+          <a class="cta-link" href="https://ai.re-frame.kr">리프레임 안내 보기</a>
+        </div>
+
+        <nav class="more-posts" aria-label="다른 글">
+          <h2>다른 글</h2>
+          <ul class="more-list">
+            <li><a href="../index.html"><span class="more-cat">전체</span>글 목록 보기</a></li>
+          </ul>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <strong>(주)리프레임</strong>
+        <span>·</span>
+        <span>대표 박선례</span>
+        <span>·</span>
+        <span>AI 교육·실무 블로그 Re:Frame Log</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://ai.re-frame.kr">ai.re-frame.kr</a>
+        <a href="https://re-frame.kr">re-frame.kr</a>
+      </div>
+      <p class="footer-note">© 2026 Re:Frame. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

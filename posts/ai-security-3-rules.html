@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙' — Re:Frame Log</title>
+  <meta name="description" content="도구 사용법보다 먼저 익혀야 할 것은 '무엇을 넣지 말아야 하는가'입니다. 실제 기관 출강 현장에서 가장 반응이 좋았던 AI 보안 실무 체크리스트 3가지." />
+  <meta name="author" content="박선례" />
+  <meta name="keywords" content="공공기관 AI 교육, 생성형 AI 보안, 개인정보 가명처리, AI 업무 활용, 리프레임, 박선례" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://reframe-ai.github.io/reframe-blog/posts/ai-security-3-rules.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Re:Frame Log" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'" />
+  <meta property="og:description" content="도구 사용법보다 먼저 익혀야 할 것은 '무엇을 넣지 말아야 하는가'입니다. 실제 기관 출강 현장에서 가장 반응이 좋았던 실무 보안 체크리스트." />
+  <meta property="og:url" content="https://reframe-ai.github.io/reframe-blog/posts/ai-security-3-rules.html" />
+  <meta property="og:image" content="https://reframe-ai.github.io/reframe-blog/assets/og-cover.png" />
+  <meta property="article:published_time" content="2026-12-15" />
+  <meta property="article:section" content="AI 업무실무" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'" />
+  <meta name="twitter:description" content="도구 사용법보다 먼저 익혀야 할 것은 '무엇을 넣지 말아야 하는가'입니다." />
+  <meta name="twitter:image" content="https://reframe-ai.github.io/reframe-blog/assets/og-cover.png" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Re:Frame Log RSS" href="../feed.xml" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'",
+    "description": "도구 사용법보다 먼저 익혀야 할 것은 '무엇을 넣지 말아야 하는가'입니다. 실제 기관 출강 현장에서 가장 반응이 좋았던 실무 보안 체크리스트.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "inLanguage": "ko-KR",
+    "articleSection": "AI 업무실무",
+    "keywords": "공공기관 AI 교육, 생성형 AI 보안, 개인정보 가명처리",
+    "url": "https://reframe-ai.github.io/reframe-blog/posts/ai-security-3-rules.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://reframe-ai.github.io/reframe-blog/posts/ai-security-3-rules.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "박선례",
+      "jobTitle": "AI 활용 전문 강사",
+      "worksFor": { "@type": "Organization", "name": "(주)리프레임", "url": "https://re-frame.kr" }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "(주)리프레임",
+      "url": "https://re-frame.kr",
+      "founder": { "@type": "Person", "name": "박선례" }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Re:Frame Log", "item": "https://reframe-ai.github.io/reframe-blog/" },
+      { "@type": "ListItem", "position": 2, "name": "AI 업무실무", "item": "https://reframe-ai.github.io/reframe-blog/" },
+      { "@type": "ListItem", "position": 3, "name": "공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="wrap">
+    <header class="masthead">
+      <a class="brand" href="../index.html" aria-label="Re:Frame Log 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E4D40" />
+          <path d="M9 23V9h6.4c2.5 0 4.1 1.4 4.1 3.6 0 1.7-1 2.9-2.5 3.3l3 4.6h-2.9l-2.7-4.3h-2.6V23H9Zm2.8-6.6h3.4c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-3.4v3.2Z" fill="#FAF9F6" />
+          <rect x="9" y="25" width="9" height="1.6" rx="0.8" fill="#B85D3B" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Re:Frame <span>Log</span></span>
+          <span class="brand-domain">blog.re-frame.kr</span>
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="바로가기">
+        <a class="nav-cta" href="https://ai.re-frame.kr">AI 교육 문의 →</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="back-row">
+        <a class="back-btn" href="../index.html">← 전체 글 목록으로</a>
+      </div>
+
+      <article class="article-shell">
+        <div class="hero-meta">
+          <span class="tag">AI 업무실무</span>
+          <span>·</span>
+          <time datetime="2026-12-15">2026.12.15</time>
+          <span>·</span>
+          <span>읽기 4분</span>
+        </div>
+        <h1 class="article-title">공공기관 AI 교육에서 가장 먼저 짚어야 할 '보안 3원칙'</h1>
+
+        <div class="article-byline">
+          <div class="avatar" aria-hidden="true">선</div>
+          <div><strong>박선례</strong> · (주)리프레임 대표 · AI 활용 전문 강사</div>
+        </div>
+
+        <div class="prose">
+          <p>공공기관이나 지자체 실무자분들과 AI 수업을 시작할 때, 제가 프롬프트 작성법보다 먼저 꺼내는 주제가 있습니다. 바로 <strong>'AI 보안'</strong>입니다.</p>
+          <p>실무에서 생성형 AI를 쓰다 보면 무심코 내부 공문이나 민원인 연락처가 담긴 엑셀 파일을 그대로 올리는 경우가 적지 않습니다. 도구가 편할수록 기준이 먼저 서야 안심하고 일에 쓸 수 있습니다.</p>
+
+          <blockquote class="pull-quote">“기술을 잘 쓰는 것만큼 중요한 것은, 어디까지가 안전한 선인지 알고 쓰는 힘입니다.”</blockquote>
+
+          <h2>현장에서 바로 쓰는 3가지 기준</h2>
+          <p>첫째, 주민번호·전화번호·계좌번호 등 식별 가능한 개인정보는 업로드 전에 반드시 가명 처리하거나 열 자체를 삭제합니다. 둘째, 비공개 내부 계획서의 원문 대신 '구조와 핵심 조건'만 요약해 입력합니다. 셋째, 무료 계정의 학습 데이터 활용 옵션을 끄고, 기관 보안 지침에 맞는 도구를 구분해 사용합니다.</p>
+
+          <div class="callout">
+            <div class="callout-label">강의 현장 핵심 요약</div>
+            <p>보안 기준을 먼저 정해드리면 오히려 실무자분들이 "이 선만 지키면 써도 되는구나" 하고 훨씬 적극적으로 실습에 참여하십니다.</p>
+          </div>
+        </div>
+
+        <div class="post-tags">
+          <span class="post-tag">#공공기관AI교육</span>
+          <span class="post-tag">#AI보안</span>
+          <span class="post-tag">#개인정보</span>
+          <span class="post-tag">#생성형AI</span>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div class="cta-title">기관·기업 맞춤형 AI 실무 교육이 필요하신가요?</div>
+            <div class="cta-sub">전북·전남·충청권 출강 및 커리큘럼 설계 문의</div>
+          </div>
+          <a class="cta-link" href="https://ai.re-frame.kr">리프레임 안내 보기</a>
+        </div>
+
+        <nav class="more-posts" aria-label="다른 글">
+          <h2>다른 글</h2>
+          <ul class="more-list">
+            <li><a href="vibe-coding-workshop.html"><span class="more-cat">바이브코딩</span>비전공자도 2시간 만에 업무용 웹앱을 만드는 '바이브코딩' 수업 설계기<span class="more-date">2026.12.12</span></a></li>
+            <li><a href="jeonbuk-400-hours.html"><span class="more-cat">강의현장</span>전북 지역 기관 출강 400시간, 성인 학습자의 속도가 가르쳐 준 것<span class="more-date">2026.12.08</span></a></li>
+            <li><a href="ai-literacy-questions.html"><span class="more-cat">교육칼럼</span>AI 활용 능력을 넘어 문해력으로 — 수업에서 질문을 바꾸는 법<span class="more-date">2026.12.03</span></a></li>
+          </ul>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <strong>(주)리프레임</strong>
+        <span>·</span>
+        <span>대표 박선례</span>
+        <span>·</span>
+        <span>AI 교육·실무 블로그 Re:Frame Log</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://ai.re-frame.kr">ai.re-frame.kr</a>
+        <a href="https://re-frame.kr">re-frame.kr</a>
+      </div>
+      <p class="footer-note">© 2026 Re:Frame. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
