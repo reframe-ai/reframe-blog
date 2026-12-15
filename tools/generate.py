@@ -21,113 +21,9 @@ BASE = "https://blog.re-frame.kr"
 CATEGORIES = ["AI 업무실무", "바이브코딩", "강의현장", "교육칼럼"]
 
 # ---------------------------------------------------------------- 카드 썸네일
-# 에디토리얼 톤(먹색·테라코타·연한 민트)만 쓰는 도형 모티프.
-THUMBS = {
-    "doc": """
-      <rect x="40" y="28" width="240" height="146" rx="10" fill="none" stroke="#1E4D40" stroke-width="1.5" opacity="0.3" />
-      <rect x="66" y="52" width="118" height="12" rx="4" fill="#1E4D40" opacity="0.8" />
-      <rect x="66" y="80" width="188" height="7" rx="3.5" fill="#7A8089" opacity="0.4" />
-      <rect x="66" y="96" width="156" height="7" rx="3.5" fill="#7A8089" opacity="0.4" />
-      <rect x="66" y="112" width="172" height="7" rx="3.5" fill="#7A8089" opacity="0.4" />
-      <rect x="66" y="138" width="64" height="16" rx="5" fill="#B85D3B" opacity="0.6" />""",
-    "chart": """
-      <rect x="56" y="130" width="34" height="40" rx="5" fill="#EBF2EF" stroke="#1E4D40" stroke-width="1.4" />
-      <rect x="104" y="104" width="34" height="66" rx="5" fill="#1E4D40" opacity="0.75" />
-      <rect x="152" y="76" width="34" height="94" rx="5" fill="#1E4D40" opacity="0.45" />
-      <rect x="200" y="52" width="34" height="118" rx="5" fill="none" stroke="#B85D3B" stroke-width="1.6" />
-      <path d="M60 118 L112 92 L160 66 L216 40" fill="none" stroke="#B85D3B" stroke-width="2" stroke-linecap="round" />""",
-    "code": """
-      <path d="M104 74 L74 100 L104 126" fill="none" stroke="#1E4D40" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M216 74 L246 100 L216 126" fill="none" stroke="#1E4D40" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      <line x1="176" y1="64" x2="148" y2="136" stroke="#B85D3B" stroke-width="2.4" stroke-linecap="round" />""",
-    "app": """
-      <rect x="46" y="36" width="228" height="130" rx="10" fill="none" stroke="#1E4D40" stroke-width="1.5" opacity="0.35" />
-      <line x1="46" y1="62" x2="274" y2="62" stroke="#1E4D40" stroke-width="1.5" opacity="0.35" />
-      <circle cx="62" cy="49" r="3.2" fill="#B85D3B" />
-      <circle cx="74" cy="49" r="3.2" fill="#7A8089" opacity="0.6" />
-      <rect x="64" y="78" width="86" height="16" rx="5" fill="#1E4D40" opacity="0.75" />
-      <rect x="64" y="104" width="190" height="8" rx="4" fill="#7A8089" opacity="0.35" />
-      <rect x="64" y="122" width="132" height="8" rx="4" fill="#7A8089" opacity="0.35" />
-      <rect x="64" y="142" width="72" height="14" rx="5" fill="#EBF2EF" stroke="#1E4D40" stroke-width="1.2" />""",
-    "people": """
-      <circle cx="104" cy="84" r="20" fill="#EBF2EF" stroke="#1E4D40" stroke-width="1.5" />
-      <path d="M76 146 C76 122 92 112 104 112 C116 112 132 122 132 146" fill="none" stroke="#1E4D40" stroke-width="1.5" />
-      <circle cx="176" cy="76" r="23" fill="#1E4D40" opacity="0.8" />
-      <path d="M144 148 C144 120 162 108 176 108 C190 108 208 120 208 148" fill="none" stroke="#1E4D40" stroke-width="1.5" opacity="0.8" />
-      <circle cx="240" cy="92" r="16" fill="none" stroke="#B85D3B" stroke-width="1.5" />
-      <path d="M220 146 C220 128 231 120 240 120 C249 120 260 128 260 146" fill="none" stroke="#B85D3B" stroke-width="1.5" />""",
-    "video": """
-      <rect x="44" y="52" width="200" height="112" rx="10" fill="none" stroke="#1E4D40" stroke-width="1.5" opacity="0.4" />
-      <path d="M118 88 L152 108 L118 128 Z" fill="#1E4D40" opacity="0.85" />
-      <rect x="44" y="176" width="200" height="5" rx="2.5" fill="#7A8089" opacity="0.3" />
-      <rect x="44" y="176" width="82" height="5" rx="2.5" fill="#B85D3B" opacity="0.8" />
-      <rect x="254" y="52" width="22" height="112" rx="6" fill="none" stroke="#7A8089" stroke-width="1.2" opacity="0.5" />""",
-    "check": """
-      <rect x="70" y="46" width="26" height="26" rx="6" fill="#EBF2EF" stroke="#1E4D40" stroke-width="1.5" />
-      <path d="M77 59 L83 65 L90 52" fill="none" stroke="#1E4D40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <rect x="110" y="54" width="130" height="8" rx="4" fill="#7A8089" opacity="0.4" />
-      <rect x="70" y="92" width="26" height="26" rx="6" fill="#EBF2EF" stroke="#1E4D40" stroke-width="1.5" />
-      <path d="M77 105 L83 111 L90 98" fill="none" stroke="#1E4D40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <rect x="110" y="100" width="104" height="8" rx="4" fill="#7A8089" opacity="0.4" />
-      <rect x="70" y="138" width="26" height="26" rx="6" fill="none" stroke="#B85D3B" stroke-width="1.5" />
-      <rect x="110" y="146" width="146" height="8" rx="4" fill="#7A8089" opacity="0.4" />""",
-    "question": """
-      <circle cx="160" cy="98" r="52" fill="none" stroke="#1E4D40" stroke-width="1.5" opacity="0.4" />
-      <path d="M140 84 C140 68 156 62 165 72 C173 81 165 90 158 96 L158 104" fill="none" stroke="#1E4D40" stroke-width="2.6" stroke-linecap="round" />
-      <circle cx="158" cy="122" r="4.4" fill="#B85D3B" />
-      <circle cx="70" cy="52" r="5" fill="#7A8089" opacity="0.4" />
-      <circle cx="250" cy="146" r="7" fill="#B85D3B" opacity="0.45" />""",
-    "spark": """
-      <circle cx="160" cy="100" r="26" fill="#1E4D40" opacity="0.8" />
-      <g stroke="#1E4D40" stroke-width="1.6" stroke-linecap="round" opacity="0.5">
-        <line x1="160" y1="40" x2="160" y2="60" />
-        <line x1="160" y1="140" x2="160" y2="160" />
-        <line x1="100" y1="100" x2="120" y2="100" />
-        <line x1="200" y1="100" x2="220" y2="100" />
-      </g>
-      <g stroke="#B85D3B" stroke-width="1.6" stroke-linecap="round" opacity="0.7">
-        <line x1="118" y1="58" x2="132" y2="72" />
-        <line x1="202" y1="142" x2="188" y2="128" />
-        <line x1="202" y1="58" x2="188" y2="72" />
-        <line x1="118" y1="142" x2="132" y2="128" />
-      </g>""",
-    "shield": """
-      <path d="M160 34 L214 54 V100 C214 132 190 154 160 166 C130 154 106 132 106 100 V54 Z" fill="none" stroke="#1E4D40" stroke-width="1.7" />
-      <path d="M136 100 L154 118 L188 82" fill="none" stroke="#B85D3B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />""",
-    "book": """
-      <path d="M160 72 C140 58 110 54 84 58 V140 C110 136 140 140 160 154 C180 140 210 136 236 140 V58 C210 54 180 58 160 72 Z" fill="none" stroke="#1E4D40" stroke-width="1.6" />
-      <line x1="160" y1="72" x2="160" y2="154" stroke="#B85D3B" stroke-width="1.6" />
-      <line x1="98" y1="80" x2="142" y2="84" stroke="#7A8089" stroke-width="1.4" opacity="0.45" />
-      <line x1="98" y1="98" x2="142" y2="102" stroke="#7A8089" stroke-width="1.4" opacity="0.45" />
-      <line x1="178" y1="84" x2="222" y2="80" stroke="#7A8089" stroke-width="1.4" opacity="0.45" />""",
-    "clock": """
-      <circle cx="160" cy="100" r="52" fill="none" stroke="#1E4D40" stroke-width="1.6" opacity="0.5" />
-      <line x1="160" y1="100" x2="160" y2="68" stroke="#1E4D40" stroke-width="2.2" stroke-linecap="round" />
-      <line x1="160" y1="100" x2="190" y2="114" stroke="#B85D3B" stroke-width="2.2" stroke-linecap="round" />
-      <circle cx="160" cy="100" r="4" fill="#1E4D40" />""",
-    "search": """
-      <circle cx="146" cy="90" r="38" fill="none" stroke="#1E4D40" stroke-width="1.6" opacity="0.55" />
-      <line x1="174" y1="118" x2="208" y2="152" stroke="#B85D3B" stroke-width="2.6" stroke-linecap="round" />
-      <rect x="130" y="78" width="34" height="7" rx="3.5" fill="#1E4D40" opacity="0.6" />
-      <rect x="130" y="94" width="22" height="7" rx="3.5" fill="#7A8089" opacity="0.4" />""",
-    "steps": """
-      <rect x="64" y="130" width="60" height="26" rx="5" fill="#EBF2EF" stroke="#1E4D40" stroke-width="1.4" />
-      <rect x="118" y="104" width="60" height="26" rx="5" fill="#1E4D40" opacity="0.4" />
-      <rect x="172" y="78" width="60" height="26" rx="5" fill="#1E4D40" opacity="0.65" />
-      <rect x="226" y="52" width="34" height="26" rx="5" fill="#B85D3B" opacity="0.75" />""",
-    "chat": """
-      <path d="M60 52 H206 A10 10 0 0 1 216 62 V116 A10 10 0 0 1 206 126 H108 L78 148 V126 H60 A10 10 0 0 1 50 116 V62 A10 10 0 0 1 60 52 Z" fill="none" stroke="#1E4D40" stroke-width="1.6" />
-      <rect x="72" y="72" width="112" height="8" rx="4" fill="#7A8089" opacity="0.4" />
-      <rect x="72" y="90" width="80" height="8" rx="4" fill="#7A8089" opacity="0.4" />
-      <path d="M216 74 H250 A10 10 0 0 1 260 84 V126 A10 10 0 0 1 250 136 H232 L214 152 V136 H216" fill="none" stroke="#B85D3B" stroke-width="1.5" />""",
-    "grid": """
-      <rect x="62" y="44" width="60" height="56" rx="8" fill="#EBF2EF" stroke="#1E4D40" stroke-width="1.4" />
-      <rect x="130" y="44" width="60" height="56" rx="8" fill="none" stroke="#1E4D40" stroke-width="1.4" opacity="0.6" />
-      <rect x="198" y="44" width="60" height="56" rx="8" fill="#1E4D40" opacity="0.5" />
-      <rect x="62" y="112" width="60" height="56" rx="8" fill="none" stroke="#B85D3B" stroke-width="1.5" />
-      <rect x="130" y="112" width="60" height="56" rx="8" fill="none" stroke="#1E4D40" stroke-width="1.4" opacity="0.4" />
-      <rect x="198" y="112" width="60" height="56" rx="8" fill="#EBF2EF" stroke="#1E4D40" stroke-width="1.4" />""",
-}
+# 카드·대표 글 썸네일은 assets/thumbs/{slug}.webp 이미지(800x500, 16:10)를 쓴다.
+THUMB_DIR = ROOT / "assets" / "thumbs"
+THUMB_URL = "/assets/thumbs"
 
 
 def date_dot(d):
@@ -340,11 +236,9 @@ def post_html(a, related):
 
 
 def card_html(a):
-    thumb = THUMBS[a["thumb"]].strip()
     return f"""        <a class="card" href="posts/{a['slug']}.html" data-cat="{escape(a['category'])}">
           <div class="card-thumb">
-            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(a['title'])} 관련 그림">{thumb}
-            </svg>
+            <img src="{THUMB_URL}/{a['slug']}.webp" alt="{escape(a['title'])}" width="800" height="500" loading="lazy" decoding="async" />
           </div>
           <div class="card-meta">
             <span class="tag">{escape(a['category'])}</span>
@@ -366,8 +260,8 @@ def main():
                 errors.append(f"{a.get('slug', '?')}: '{k}' 없음")
         if a["category"] not in CATEGORIES:
             errors.append(f"{a['slug']}: 카테고리 '{a['category']}' 오류")
-        if a["thumb"] not in THUMBS:
-            errors.append(f"{a['slug']}: thumb '{a['thumb']}' 없음")
+        if not (THUMB_DIR / f"{a['slug']}.webp").exists():
+            errors.append(f"assets/thumbs/{a['slug']}.webp 없음")
         if not (TOOLS / "bodies" / f"{a['slug']}.html").exists():
             errors.append(f"bodies/{a['slug']}.html 없음")
     if errors:
