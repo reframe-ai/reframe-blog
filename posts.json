@@ -2,7 +2,7 @@
   "site": {
     "title": "Re:Frame Log",
     "description": "공공기관·기업·학교 현장에서 검증한 AI 업무 실무, 바이브코딩, 강의 현장의 기록. (주)리프레임 박선례 대표가 쓰는 AI 교육 블로그.",
-    "baseUrl": "https://reframe-ai.github.io/reframe-blog",
+    "baseUrl": "https://blog.re-frame.kr",
     "language": "ko-KR"
   },
   "categories": ["AI 업무실무", "바이브코딩", "강의현장", "교육칼럼"],

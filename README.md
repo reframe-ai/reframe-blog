@@ -1,11 +1,11 @@
 # Re:Frame Log — (주)리프레임 AI 교육·실무 블로그
 
-`blog.re-frame.kr`로 연결할 정적 블로그입니다. GitHub Pages(`main` 브랜치 `/` 루트)로 배포됩니다.
+`blog.re-frame.kr`로 서비스하는 정적 블로그입니다. GitHub Pages(`main` 브랜치 `/` 루트)로 배포됩니다.
 빌드 도구 없이 HTML 파일 그대로 서비스되므로, 구글·네이버·AI 크롤러가 본문을 직접 읽습니다.
 
 - 저장소: https://github.com/reframe-ai/reframe-blog (조직 `reframe-ai` 소유, public)
-- 현재 주소: https://reframe-ai.github.io/reframe-blog/
-- 목표 주소: https://blog.re-frame.kr/ (DNS 연결 후)
+- 공개 주소: **https://blog.re-frame.kr/** (`CNAME` 파일로 연결)
+- 미러: https://reframe-ai.github.io/reframe-blog/ — org 대표 사이트의 커스텀도메인(`reframe-ai.kr`) 때문에 `ai.re-frame.kr` 쪽으로 넘겨집니다. 공유·검색에는 `blog.re-frame.kr`만 쓰세요.
 
 ## 폴더 구조
 
@@ -17,19 +17,20 @@
 │  ├─ vibe-coding-workshop.html
 │  ├─ jeonbuk-400-hours.html
 │  ├─ ai-literacy-questions.html
-│  └─ _template.html       # 새 글 템플릿 (사이트에는 링크되지 않음)
+│  └─ _template.html       # 새 글 템플릿 (robots.txt로 크롤링 차단)
 ├─ assets/
 │  ├─ style.css            # 전체 디자인(라이트/다크, 반응형)
 │  ├─ favicon.svg
 │  └─ og-cover.png         # SNS 공유 썸네일 1200×630
-├─ posts.json              # 글 목록 메타데이터(제목·설명·카테고리·날짜)
+├─ posts.json              # 글 목록 메타데이터(제목·설명·카테고리·날짜) + baseUrl
 ├─ build.py                # posts.json → sitemap.xml, feed.xml 생성
 ├─ sitemap.xml             # 검색엔진 제출용 (build.py가 생성)
 ├─ feed.xml                # RSS 2.0 (build.py가 생성)
 ├─ robots.txt              # 검색·AI 크롤러 허용 + sitemap 위치
 ├─ 404.html                # GitHub Pages 404
+├─ CNAME                   # blog.re-frame.kr (Pages 커스텀도메인)
 ├─ .nojekyll               # Jekyll 처리 없이 파일 그대로 서비스
-└─ CNAME                   # blog.re-frame.kr 연결 시에만 추가 (아래 참고)
+└─ README.md
 ```
 
 ## 새 글 추가하기 (3단계)
@@ -42,8 +43,8 @@
    - `{{DATE}}` 는 `2026-12-20`, `{{DATE_DOT}}` 는 `2026.12.20` 형식입니다.
    - 카테고리는 `AI 업무실무`, `바이브코딩`, `강의현장`, `교육칼럼` 중 하나로 맞춥니다.
 
-2. **`posts.json` 에 항목 추가** — 같은 슬러그로 `slug`, `title`, `description`, `category`, `date`, `read` 를 넣고,
-   맨 위(최신 글)에 두려면 배열 앞쪽에 넣습니다. 대표 글로 올릴 글에는 `"featured": true` 를 붙입니다.
+2. **`posts.json` 에 항목 추가** — 같은 슬러그로 `slug`, `title`, `description`, `category`, `date`, `read` 를 넣습니다.
+   배열 앞쪽에 넣은 글이 최신 글이 됩니다. 대표 글로 올릴 글에는 `"featured": true` 를 붙입니다.
 
 3. **`index.html` 에 카드 추가** — `#postGrid` 안의 `<a class="card" ...>` 를 복사해
    `href`, `data-cat`(카테고리), `<time datetime="...">`, 제목, 요약, 썸네일 SVG를 바꿉니다.
@@ -82,46 +83,38 @@ git push origin main
 
 ## 배포
 
-- GitHub Pages: `main` 브랜치 / 루트(`/`) — 저장소 Settings → Pages 에서 확인.
-- 배포 후 반영까지 20~60초 걸릴 수 있습니다. 반영이 안 되면 Actions 탭의 `pages build and deployment` 실행 결과를 봅니다.
+- GitHub Pages: `main` 브랜치 / 루트(`/`) — 저장소 Settings → Pages.
+- 반영까지 20~60초 걸립니다. 반영이 안 되면 Actions 탭의 `pages build and deployment` 결과를 봅니다.
+- 참고: 조직 `reframe-ai`의 대표 사이트(`reframe-ai/reframe-ai.github.io`)에는 커스텀도메인 `reframe-ai.kr`이 걸려 있어
+  org의 `reframe-ai.github.io/*` 주소는 `reframe-ai.kr` → `ai.re-frame.kr`(Vercel)로 넘어갑니다.
+  그래서 이 블로그는 **`blog.re-frame.kr`로만 정상 접속**됩니다.
 
-## blog.re-frame.kr 연결 (DNS 준비 후)
+## blog.re-frame.kr 설정 상태
 
-지금은 도메인을 붙이지 않았기 때문에 `CNAME` 파일이 **없습니다.** DNS를 설정한 뒤에 아래 순서로 붙입니다.
+저장소에 `CNAME` 파일(`blog.re-frame.kr`)이 들어 있습니다. 남은 것은 DNS와 Pages 설정입니다.
 
-1. 도메인 관리(가비아·후이즈 등 `re-frame.kr` DNS 관리 화면)에서 레코드 추가
+1. **DNS** — `re-frame.kr` DNS(가비아) 관리 화면에서 레코드 추가
 
    | 타입 | 호스트 | 값 |
    |---|---|---|
    | CNAME | `blog` | `reframe-ai.github.io` |
 
-2. 저장소 루트에 `CNAME` 파일을 추가하고 내용을 한 줄로 저장
+2. **Pages 설정** — 저장소 Settings → Pages
+   - Source: **Deploy from a branch** → Branch `main` / 폴더 `/(root)` → Save
+   - Custom domain: `blog.re-frame.kr` 입력 → Save → DNS 체크가 끝나면 **Enforce HTTPS** 체크
+3. DNS 전파(수 분~수십 분) 후 `https://blog.re-frame.kr/` 이 200으로 열리는지 확인합니다.
 
-   ```
-   blog.re-frame.kr
-   ```
+모든 페이지의 `canonical`·`og:url`·`sitemap.xml`·`feed.xml`·`robots.txt` 는 `https://blog.re-frame.kr` 기준입니다.
+`posts.json` 의 `site.baseUrl` 도 같으므로, 글을 추가하고 `python3 build.py` 를 돌리면 새 주소로 자동 갱신됩니다.
 
-3. `posts.json` 의 `site.baseUrl` 을 `https://blog.re-frame.kr` 로 바꾸고 `python3 build.py` 실행
-   → `sitemap.xml`, `feed.xml` 주소가 새 도메인으로 갱신됩니다.
-4. 각 페이지의 `canonical` / `og:url` 주소에서 `https://reframe-ai.github.io/reframe-blog` 를
-   `https://blog.re-frame.kr` 로 일괄 치환합니다.
+## 검색·AI 노출 등록 (한 번)
 
-   ```bash
-   grep -rl "reframe-ai.github.io/reframe-blog" --include="*.html" . \
-     | xargs sed -i 's#https://reframe-ai.github.io/reframe-blog#https://blog.re-frame.kr#g'
-   # 404.html 은 절대경로(/reframe-blog/)를 쓰므로 함께 바꿉니다
-   sed -i 's#/reframe-blog/#/#g' 404.html
-   ```
-5. Settings → Pages 에서 Custom domain `blog.re-frame.kr` 입력 → DNS 확인 후 **Enforce HTTPS** 체크.
-
-## 검색·AI 노출 등록 (도메인 확정 후 한 번)
-
-- **구글**: Search Console에 속성 추가 → `sitemap.xml` 제출.
+- **구글**: Search Console에 `https://blog.re-frame.kr` 속성 추가 → `sitemap.xml` 제출.
 - **네이버**: 네이버 서치어드바이저에 사이트 등록 → 소유 확인(HTML 태그를 `index.html` `<head>` 에 붙이거나 DNS TXT) → 사이트맵 `sitemap.xml`, RSS `feed.xml` 제출.
 - **빙·다음**: 웹마스터 도구에 같은 방식으로 등록.
 - `robots.txt` 는 Googlebot·Yeti(네이버)·Bingbot과 GPTBot·ClaudeBot·PerplexityBot 등 AI 크롤러를 모두 허용하고 있습니다.
 
 ## 참고
 
-- 손대지 말 것: `reframe` 등 다른 저장소. 이 저장소는 블로그 전용입니다.
+- 손대지 말 것: `reframe-ai/reframe-ai.github.io`(랜딩), `reframe` 등 다른 저장소. 이 저장소는 블로그 전용입니다.
 - 글 내용은 박선례 대표의 원고를 그대로 옮기는 것을 원칙으로 하고, 요약·소제목 외의 사실을 새로 만들지 않습니다.

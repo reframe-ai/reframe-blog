@@ -43,4 +43,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://reframe-ai.github.io/reframe-blog/sitemap.xml
+Sitemap: https://blog.re-frame.kr/sitemap.xml
