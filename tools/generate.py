@@ -12,8 +12,12 @@
 
 import json
 import re
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+# Metadata is read locally. Do not produce bytecode files in the public tree.
+sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
@@ -21,9 +25,35 @@ BASE = "https://blog.re-frame.kr"
 CATEGORIES = ["AI 업무실무", "바이브코딩", "강의현장", "교육칼럼"]
 
 # ---------------------------------------------------------------- 카드 썸네일
-# 카드·대표 글 썸네일은 assets/thumbs/{slug}.webp 이미지(800x500, 16:10)를 쓴다.
+# 카드·대표 글과 공유 미리보기는 같은 이미지 파일을 사용한다.
 THUMB_DIR = ROOT / "assets" / "thumbs"
 THUMB_URL = "/assets/thumbs"
+
+
+def attr(text):
+    return escape(text, {'"': '&quot;'})
+
+
+def thumbnail(slug):
+    """Read the canvas size from the WebP header without installing Pillow."""
+    with (THUMB_DIR / f"{slug}.webp").open("rb") as f:
+        data = f.read(30)
+    if len(data) < 25 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise ValueError("WebP 파일을 확인하세요")
+    fmt = data[12:16]
+    if fmt == b"VP8X" and len(data) >= 30:
+        w, h = (1 + int.from_bytes(data[i:i+3], "little") for i in (24, 27))
+    elif fmt == b"VP8L" and data[20] == 0x2F:
+        bits = int.from_bytes(data[21:25], "little")
+        w, h = 1 + (bits & 0x3FFF), 1 + ((bits >> 14) & 0x3FFF)
+    elif fmt == b"VP8 " and len(data) >= 30 and data[23:26] == b"\x9d\x01\x2a":
+        w, h = (int.from_bytes(data[i:i+2], "little") & 0x3FFF for i in (26, 28))
+    else:
+        raise ValueError("WebP 크기를 확인할 수 없습니다")
+    if not w or not h:
+        raise ValueError("WebP 크기가 잘못되었습니다")
+    return {"@type": "ImageObject", "url": f"{BASE}{THUMB_URL}/{slug}.webp",
+            "width": w, "height": h}
 
 
 def date_dot(d):
@@ -46,6 +76,7 @@ def load_articles():
 def post_html(a, related):
     slug = a["slug"]
     url = f"{BASE}/posts/{slug}.html"
+    image = a["image"]
     tags = "\n".join(f'          <span class="post-tag">{escape(t)}</span>' for t in a["tags"])
 
     if a["cta"] == "news":
@@ -59,8 +90,8 @@ def post_html(a, related):
         cta_title = "기관·기업 맞춤형 AI 실무 교육이 필요하신가요?"
         cta_sub = "전북·전남권 출강과 커리큘럼 설계 · 평생교육원 정규 과정 안내"
         cta_links = [
-            '<a class="cta-link" href="https://ai.re-frame.kr">리프레임 안내 보기</a>',
-            '<a class="cta-link cta-link-ghost" href="https://edu.re-frame.kr">평생교육원 과정 보기</a>',
+            '<a class="cta-link" href="https://ai.re-frame.kr/#contact">기관 교육 문의하기</a>',
+            '<a class="cta-link cta-link-ghost" href="https://edu.re-frame.kr/courses/">평생교육원 과정 보기</a>',
         ]
 
     more = "\n".join(
@@ -76,26 +107,31 @@ def post_html(a, related):
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <title>{escape(a['title'])} — Re:Frame Log</title>
-  <meta name="description" content="{escape(a['desc'])}" />
+  <meta name="description" content="{attr(a['desc'])}" />
   <meta name="author" content="박선례" />
-  <meta name="keywords" content="{escape(a['keywords'])}" />
+  <meta name="keywords" content="{attr(a['keywords'])}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="{url}" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Re:Frame Log" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="{escape(a['title'])}" />
-  <meta property="og:description" content="{escape(a['desc'])}" />
+  <meta property="og:title" content="{attr(a['title'])}" />
+  <meta property="og:description" content="{attr(a['desc'])}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{BASE}/assets/og-cover.png" />
+  <meta property="og:image" content="{image['url']}" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="{image['width']}" />
+  <meta property="og:image:height" content="{image['height']}" />
+  <meta property="og:image:alt" content="{attr(a['title'])}" />
   <meta property="article:published_time" content="{a['date']}" />
   <meta property="article:section" content="{escape(a['category'])}" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{escape(a['title'])}" />
-  <meta name="twitter:description" content="{escape(a['desc'])}" />
-  <meta name="twitter:image" content="{BASE}/assets/og-cover.png" />
+  <meta name="twitter:title" content="{attr(a['title'])}" />
+  <meta name="twitter:description" content="{attr(a['desc'])}" />
+  <meta name="twitter:image" content="{image['url']}" />
+  <meta name="twitter:image:alt" content="{attr(a['title'])}" />
 
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="Re:Frame Log RSS" href="../feed.xml" />
@@ -114,23 +150,26 @@ def post_html(a, related):
     "headline": {json.dumps(a['title'], ensure_ascii=False)},
     "description": {json.dumps(a['desc'], ensure_ascii=False)},
     "datePublished": "{a['date']}",
-    "dateModified": "{a['date']}",
+    "dateModified": "{a.get('modified', a['date'])}",
     "inLanguage": "ko-KR",
     "articleSection": {json.dumps(a['category'], ensure_ascii=False)},
     "keywords": {json.dumps(a['keywords'], ensure_ascii=False)},
+    "image": {json.dumps(image, ensure_ascii=False)},
     "url": "{url}",
     "mainEntityOfPage": {{ "@type": "WebPage", "@id": "{url}" }},
     "author": {{
       "@type": "Person",
       "name": "박선례",
       "jobTitle": "AI 활용 전문 강사",
-      "worksFor": {{ "@type": "Organization", "name": "(주)리프레임", "url": "https://re-frame.kr" }}
+      "url": "https://ai.re-frame.kr/#ceo",
+      "worksFor": {{ "@type": "Organization", "@id": "https://ai.re-frame.kr/#organization", "name": "주식회사 리프레임", "url": "https://ai.re-frame.kr/" }}
     }},
     "publisher": {{
       "@type": "Organization",
-      "name": "(주)리프레임",
-      "url": "https://re-frame.kr",
-      "founder": {{ "@type": "Person", "name": "박선례" }}
+      "@id": "https://ai.re-frame.kr/#organization",
+      "name": "주식회사 리프레임",
+      "alternateName": "(주)리프레임",
+      "url": "https://ai.re-frame.kr/"
     }}
   }}
   </script>
@@ -163,7 +202,7 @@ def post_html(a, related):
         </span>
       </a>
       <nav class="masthead-nav" aria-label="바로가기">
-        <a class="nav-cta" href="https://ai.re-frame.kr">AI 교육 문의 →</a>
+        <a class="nav-cta" href="https://ai.re-frame.kr/#contact">AI 교육 문의 →</a>
       </nav>
     </header>
 
@@ -184,7 +223,7 @@ def post_html(a, related):
 
         <div class="article-byline">
           <div class="avatar" aria-hidden="true">선</div>
-          <div><strong>박선례</strong> · (주)리프레임 대표 · AI 활용 전문 강사</div>
+          <div><strong>박선례</strong> · <a href="https://ai.re-frame.kr/#ceo">주식회사 리프레임 대표</a> · AI 교육 강사</div>
         </div>
 
         <div class="prose">
@@ -238,7 +277,7 @@ def post_html(a, related):
 def card_html(a):
     return f"""        <a class="card" href="posts/{a['slug']}.html" data-cat="{escape(a['category'])}">
           <div class="card-thumb">
-            <img src="{THUMB_URL}/{a['slug']}.webp" alt="{escape(a['title'])}" width="800" height="500" loading="lazy" decoding="async" />
+            <img src="{THUMB_URL}/{a['slug']}.webp" alt="{attr(a['title'])}" width="{a['image']['width']}" height="{a['image']['height']}" loading="lazy" decoding="async" />
           </div>
           <div class="card-meta">
             <span class="tag">{escape(a['category'])}</span>
@@ -250,18 +289,49 @@ def card_html(a):
         </a>"""
 
 
+def hero_html(a):
+    return f"""      <a class="hero" id="heroSection" href="posts/{a['slug']}.html" data-cat="{attr(a['category'])}">
+        <div class="hero-visual">
+          <img src="{THUMB_URL}/{a['slug']}.webp" alt="{attr(a['title'])}" width="{a['image']['width']}" height="{a['image']['height']}" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="hero-body">
+          <div class="hero-meta">
+            <span class="hero-badge">FEATURED</span>
+            <span class="tag">{escape(a['category'])}</span>
+            <span>·</span>
+            <time datetime="{a['date']}">{date_dot(a['date'])}</time>
+            <span>·</span>
+            <span>읽기 {escape(a['read'])}</span>
+          </div>
+          <h1 class="hero-title">{escape(a['title'])}</h1>
+          <p class="hero-excerpt">{escape(a['desc'])}</p>
+          <span class="read-more">글 읽어보기 →</span>
+        </div>
+      </a>"""
+
+
 def main():
     articles = load_articles()
-    by_slug = {a["slug"]: a for a in articles}
+    seen = set()
     errors = []
+    if sum(bool(a.get("featured")) for a in articles) != 1:
+        errors.append("대표 글은 1편만 지정하세요")
     for a in articles:
         for k in ("slug", "title", "desc", "category", "date", "read", "keywords", "tags", "cta", "thumb"):
             if not a.get(k):
                 errors.append(f"{a.get('slug', '?')}: '{k}' 없음")
-        if a["category"] not in CATEGORIES:
-            errors.append(f"{a['slug']}: 카테고리 '{a['category']}' 오류")
-        if not (THUMB_DIR / f"{a['slug']}.webp").exists():
-            errors.append(f"assets/thumbs/{a['slug']}.webp 없음")
+        if not re.fullmatch(r"[a-z0-9-]+", a.get("slug", "")):
+            errors.append(f"글 주소 확인 필요: {a.get('slug')}")
+            continue
+        if a["slug"] in seen:
+            errors.append(f"글 주소 중복: {a['slug']}")
+        seen.add(a["slug"])
+        if a.get("category") not in CATEGORIES:
+            errors.append(f"{a['slug']}: 카테고리 '{a.get('category')}' 오류")
+        try:
+            a["image"] = thumbnail(a["slug"])
+        except (OSError, ValueError) as err:
+            errors.append(f"assets/thumbs/{a['slug']}.webp: {err}")
         if not (TOOLS / "bodies" / f"{a['slug']}.html").exists():
             errors.append(f"bodies/{a['slug']}.html 없음")
     if errors:
@@ -303,6 +373,7 @@ def main():
                 "description": a["desc"],
                 "category": a["category"],
                 "date": a["date"],
+                **({"modified": a["modified"]} if a.get("modified") else {}),
                 "read": a["read"],
                 **({"featured": True} if a.get("featured") else {}),
             }
@@ -320,10 +391,16 @@ def main():
         index,
         flags=re.S,
     )
-    index = index.replace(
-        '<span class="sec-count" id="postCount">4편</span>',
-        f'<span class="sec-count" id="postCount">{len(articles)}편</span>',
+    index, hero_n = re.subn(
+        r'      <a class="hero" id="heroSection".*?\n      </a>',
+        lambda _: hero_html(featured), index, flags=re.S,
     )
+    index, count_n = re.subn(
+        r'(<span class="sec-count" id="postCount">)\d+편(</span>)',
+        lambda m: f"{m.group(1)}{len(articles)}편{m.group(2)}", index,
+    )
+    if (hero_n, count_n) != (1, 1):
+        raise ValueError("index.html의 대표 글과 글 수 표시 위치를 확인하세요")
     ld_items = []
     for a in articles:
         ld_items.append(
@@ -331,6 +408,7 @@ def main():
             '        "@type": "BlogPosting",\n'
             f'        "headline": {json.dumps(a["title"], ensure_ascii=False)},\n'
             f'        "url": "{BASE}/posts/{a["slug"]}.html",\n'
+            f'        "image": {json.dumps(a["image"], ensure_ascii=False)},\n'
             f'        "datePublished": "{a["date"]}",\n'
             f'        "description": {json.dumps(a["desc"], ensure_ascii=False)}\n'
             "      }"

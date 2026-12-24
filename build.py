@@ -46,7 +46,7 @@ def load():
 
 
 def write_sitemap(site, posts, base):
-    newest = posts[0]["date"] if posts else datetime.now(KST).strftime("%Y-%m-%d")
+    newest = max(p.get("modified", p["date"]) for p in posts) if posts else datetime.now(KST).strftime("%Y-%m-%d")
     rows = [
         "  <url>",
         f"    <loc>{base}/</loc>",
@@ -59,7 +59,7 @@ def write_sitemap(site, posts, base):
         rows += [
             "  <url>",
             f"    <loc>{base}/posts/{p['slug']}.html</loc>",
-            f"    <lastmod>{p['date']}</lastmod>",
+            f"    <lastmod>{p.get('modified', p['date'])}</lastmod>",
             "    <changefreq>monthly</changefreq>",
             "    <priority>0.8</priority>",
             "  </url>",

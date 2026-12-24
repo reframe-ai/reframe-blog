@@ -75,6 +75,7 @@ ARTICLES = [
     },
     {
         "slug": "institution-training-checklist",
+        "modified": "2026-12-25",
         "title": "기관 담당자를 위한 출강 준비 체크리스트 — 문의부터 결과보고까지",
         "desc": "교육을 맡기기 전에 확인하면 좋은 것들을 순서대로 정리했습니다. 준비가 줄면 교육의 질이 올라갑니다.",
         "category": "강의현장",
