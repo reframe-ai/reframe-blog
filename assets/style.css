@@ -699,39 +699,20 @@ img, svg { max-width: 100%; }
   .intro-desc { font-size: 15px; }
   .intro-link { font-size: 14px; }
 
+  /* 필터 버튼은 줄바꿈해서 전부 보이게, 글 수는 아래 별도 줄에 조용히 */
   .filter-bar {
-    flex-wrap: nowrap;
-    gap: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
     padding-bottom: 14px;
   }
   .filters {
-    flex: 1 1 auto;
-    min-width: 0;
-    flex-wrap: nowrap;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding: 4px 2px;
-    margin: -4px -2px;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  .filters.is-start {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
-  }
-  .filters.is-end {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px);
-    mask-image: linear-gradient(to right, transparent 0, #000 14px);
-  }
-  .filters.is-start.is-end {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .filters::-webkit-scrollbar { display: none; }
-  .cat-btn { flex: 0 0 auto; font-size: 13px; padding: 8px 12px; }
-  .list-count { flex-shrink: 0; font-size: 12.5px; }
+  .cat-btn { font-size: 13px; padding: 8px 13px; }
+  .list-count { font-size: 12.5px; }
 
   .post-row,
   .post-row--lead {
@@ -771,6 +752,26 @@ img, svg { max-width: 100%; }
   .more-title { font-size: 15px; }
 
   .not-found { padding: 64px 0 40px; }
+}
+
+@media (max-width: 480px) {
+  /* 좁은 화면: 필터 5개를 3 + 2 두 줄로 가지런히 배치 */
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cat-btn {
+    width: 100%;
+    padding: 9px 8px;
+    text-align: center;
+  }
+  .cat-btn:nth-child(-n+3) { grid-column: span 2; }
+  .cat-btn:nth-child(n+4) { grid-column: span 3; }
+}
+
+@media (max-width: 340px) {
+  .cat-btn { font-size: 12px; padding: 8px 6px; }
 }
 
 @media (max-width: 380px) {

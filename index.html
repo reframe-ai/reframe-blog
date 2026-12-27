@@ -802,19 +802,6 @@
       });
 
       document.getElementById('year').textContent = new Date().getFullYear();
-
-      /* 모바일에서 가로로 스크롤되는 카테고리 필터: 양끝을 부드럽게 흐리게 */
-      var filters = document.querySelector('.filters');
-      if (filters) {
-        var updateFade = function () {
-          var max = filters.scrollWidth - filters.clientWidth;
-          filters.classList.toggle('is-start', filters.scrollLeft <= 2);
-          filters.classList.toggle('is-end', filters.scrollLeft >= max - 2);
-        };
-        filters.addEventListener('scroll', updateFade, { passive: true });
-        window.addEventListener('resize', updateFade);
-        updateFade();
-      }
     })();
   </script>
 </body>
