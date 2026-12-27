@@ -5,7 +5,7 @@
   tools/meta_*.py   글 메타데이터 (slug, title, desc, category, date, read, keywords, tags, cta, thumb)
   tools/bodies/*.html  본문 (<div class="prose"> 안쪽만)
   posts.json        생성 결과 (build.py 가 sitemap.xml·feed.xml 을 만든다)
-  index.html        글 목록 카드 + Blog JSON-LD 갱신
+  index.html        글 목록 행 + Blog JSON-LD 갱신
 
 사용법: python3 tools/generate.py && python3 build.py
 """
@@ -28,6 +28,13 @@ CATEGORIES = ["AI 업무실무", "바이브코딩", "강의현장", "교육칼�
 # 카드·대표 글과 공유 미리보기는 같은 이미지 파일을 사용한다.
 THUMB_DIR = ROOT / "assets" / "thumbs"
 THUMB_URL = "/assets/thumbs"
+
+# 모노톤 로고 마크 (딥 차콜 + 화이트)
+BRAND_SVG = """<svg class="brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#161616" />
+          <path d="M9 23V9h6.4c2.5 0 4.1 1.4 4.1 3.6 0 1.7-1 2.9-2.5 3.3l3 4.6h-2.9l-2.7-4.3h-2.6V23H9Zm2.8-6.6h3.4c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-3.4v3.2Z" fill="#FAFAFA" />
+          <rect x="9" y="25" width="9" height="1.5" rx="0.75" fill="#9A9A9A" />
+        </svg>"""
 
 
 def attr(text):
@@ -58,7 +65,7 @@ def thumbnail(slug):
 
 def date_dot(d):
     y, m, dd = d.split("-")
-    return f"{y}.{m}.{dd}"
+    return f"{y}. {int(m)}. {int(dd)}"
 
 
 def load_articles():
@@ -96,7 +103,7 @@ def post_html(a, related):
 
     more = "\n".join(
         f'            <li><a href="{r["slug"]}.html"><span class="more-cat">{escape(r["category"])}</span>'
-        f'{escape(r["title"])}<span class="more-date">{date_dot(r["date"])}</span></a></li>'
+        f'<span class="more-title">{escape(r["title"])}</span><span class="more-date">{date_dot(r["date"])}</span></a></li>'
         for r in related
     )
 
@@ -111,6 +118,7 @@ def post_html(a, related):
   <meta name="author" content="박선례" />
   <meta name="keywords" content="{attr(a['keywords'])}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="light" />
   <link rel="canonical" href="{url}" />
 
   <meta property="og:type" content="article" />
@@ -138,9 +146,6 @@ def post_html(a, related):
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="../assets/style.css" />
 
   <script type="application/ld+json">
@@ -188,43 +193,37 @@ def post_html(a, related):
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-  <div class="wrap">
-    <header class="masthead">
+  <header class="site-header">
+    <div class="wrap site-header-inner">
       <a class="brand" href="../index.html" aria-label="Re:Frame Log 홈">
-        <svg class="brand-mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1E4D40" />
-          <path d="M9 23V9h6.4c2.5 0 4.1 1.4 4.1 3.6 0 1.7-1 2.9-2.5 3.3l3 4.6h-2.9l-2.7-4.3h-2.6V23H9Zm2.8-6.6h3.4c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6h-3.4v3.2Z" fill="#FAF9F6" />
-          <rect x="9" y="25" width="9" height="1.6" rx="0.8" fill="#B85D3B" />
-        </svg>
-        <span class="brand-text">
-          <span class="brand-title">Re:Frame <span>Log</span></span>
-          <span class="brand-domain">blog.re-frame.kr</span>
-        </span>
+        {BRAND_SVG}
+        <span class="brand-title">Re:Frame <span>Log</span></span>
       </a>
-      <nav class="masthead-nav" aria-label="바로가기">
+      <nav class="header-nav" aria-label="바로가기">
         <a class="nav-cta" href="https://ai.re-frame.kr/#contact">AI 교육 문의 →</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main id="main">
-      <div class="back-row">
-        <a class="back-btn" href="../index.html">← 전체 글 목록으로</a>
-      </div>
+  <main id="main">
+    <div class="wrap">
+      <article class="article">
+        <header class="article-head">
+          <p class="article-meta"><span class="post-cat">{escape(a['category'])}</span><span aria-hidden="true">·</span><time datetime="{a['date']}">{date_dot(a['date'])}</time></p>
+          <h1 class="article-title">{escape(a['title'])}</h1>
+          <p class="article-lead">{escape(a['desc'])}</p>
+          <div class="article-byline">
+            <strong>박선례</strong>
+            <span aria-hidden="true">·</span>
+            <a href="https://ai.re-frame.kr/#ceo">주식회사 리프레임 대표</a>
+            <span aria-hidden="true">·</span>
+            <span>AI 교육 강사</span>
+          </div>
+        </header>
 
-      <article class="article-shell">
-        <div class="hero-meta">
-          <span class="tag">{escape(a['category'])}</span>
-          <span>·</span>
-          <time datetime="{a['date']}">{date_dot(a['date'])}</time>
-          <span>·</span>
-          <span>읽기 {a['read']}</span>
-        </div>
-        <h1 class="article-title">{escape(a['title'])}</h1>
-
-        <div class="article-byline">
-          <div class="avatar" aria-hidden="true">선</div>
-          <div><strong>박선례</strong> · <a href="https://ai.re-frame.kr/#ceo">주식회사 리프레임 대표</a> · AI 교육 강사</div>
-        </div>
+        <figure class="article-cover">
+          <img src="{THUMB_URL}/{slug}.webp" alt="{attr(a['title'])}" width="{image['width']}" height="{image['height']}" fetchpriority="high" decoding="async" />
+        </figure>
 
         <div class="prose">
 {{BODY}}
@@ -234,26 +233,30 @@ def post_html(a, related):
 {tags}
         </div>
 
-        <div class="cta-box">
+        <aside class="cta-box" aria-label="교육 문의">
           <div>
-            <div class="cta-title">{cta_title}</div>
-            <div class="cta-sub">{cta_sub}</div>
+            <p class="cta-title">{cta_title}</p>
+            <p class="cta-sub">{cta_sub}</p>
           </div>
           <div class="cta-links">
 {chr(10).join('            ' + link for link in cta_links)}
           </div>
-        </div>
+        </aside>
 
-        <nav class="more-posts" aria-label="다른 글">
-          <h2>다른 글</h2>
+        <nav class="more-posts" aria-label="함께 읽으면 좋은 글">
+          <h2>함께 읽으면 좋은 글</h2>
           <ul class="more-list">
 {more}
           </ul>
         </nav>
-      </article>
-    </main>
 
-    <footer class="site-footer">
+        <p class="back-row"><a class="back-link" href="../index.html">← 글 목록으로</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
       <div class="footer-line">
         <strong>(주)리프레임</strong>
         <span>·</span>
@@ -267,47 +270,28 @@ def post_html(a, related):
         <a href="https://re-frame.kr">re-frame.kr</a>
       </div>
       <p class="footer-note">© 2026 Re:Frame. All rights reserved.</p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>
 """
 
 
-def card_html(a):
-    return f"""        <a class="card" href="posts/{a['slug']}.html" data-cat="{escape(a['category'])}">
-          <div class="card-thumb">
-            <img src="{THUMB_URL}/{a['slug']}.webp" alt="{attr(a['title'])}" width="{a['image']['width']}" height="{a['image']['height']}" loading="lazy" decoding="async" />
+def card_html(a, lead=False):
+    """글 목록의 가로 행 하나. 대표 글(lead)은 같은 행 구조에 크기만 살짝 크다."""
+    cls = "post-row post-row--lead" if lead else "post-row"
+    loading = 'fetchpriority="high"' if lead else 'loading="lazy"'
+    return f"""        <a class="{cls}" href="posts/{a['slug']}.html" data-cat="{attr(a['category'])}">
+          <div class="post-info">
+            <p class="post-meta"><span class="post-cat">{escape(a['category'])}</span><span aria-hidden="true">·</span><time datetime="{a['date']}">{date_dot(a['date'])}</time></p>
+            <h2 class="post-title">{escape(a['title'])}</h2>
+            <p class="post-excerpt">{escape(a['desc'])}</p>
+            <span class="post-more">읽어보기 <span aria-hidden="true">→</span></span>
           </div>
-          <div class="card-meta">
-            <span class="tag">{escape(a['category'])}</span>
-            <span>·</span>
-            <time datetime="{a['date']}">{date_dot(a['date'])}</time>
+          <div class="post-thumb">
+            <img src="{THUMB_URL}/{a['slug']}.webp" alt="{attr(a['title'])}" width="{a['image']['width']}" height="{a['image']['height']}" {loading} decoding="async" />
           </div>
-          <h3 class="card-title">{escape(a['title'])}</h3>
-          <p class="card-desc">{escape(a['desc'])}</p>
         </a>"""
-
-
-def hero_html(a):
-    return f"""      <a class="hero" id="heroSection" href="posts/{a['slug']}.html" data-cat="{attr(a['category'])}">
-        <div class="hero-visual">
-          <img src="{THUMB_URL}/{a['slug']}.webp" alt="{attr(a['title'])}" width="{a['image']['width']}" height="{a['image']['height']}" fetchpriority="high" decoding="async" />
-        </div>
-        <div class="hero-body">
-          <div class="hero-meta">
-            <span class="hero-badge">FEATURED</span>
-            <span class="tag">{escape(a['category'])}</span>
-            <span>·</span>
-            <time datetime="{a['date']}">{date_dot(a['date'])}</time>
-            <span>·</span>
-            <span>읽기 {escape(a['read'])}</span>
-          </div>
-          <h1 class="hero-title">{escape(a['title'])}</h1>
-          <p class="hero-excerpt">{escape(a['desc'])}</p>
-          <span class="read-more">글 읽어보기 →</span>
-        </div>
-      </a>"""
 
 
 def main():
@@ -382,25 +366,24 @@ def main():
     }
     (ROOT / "posts.json").write_text(json.dumps(posts_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # index.html 카드 + JSON-LD
+    # index.html 글 목록 행 + JSON-LD
     index = (ROOT / "index.html").read_text(encoding="utf-8")
-    cards = "\n\n".join(card_html(a) for a in articles if a["slug"] != featured["slug"])
-    index = re.sub(
-        r'(<section class="grid" id="postGrid" aria-label="글 목록">\n).*?(\n      </section>)',
-        lambda m: m.group(1) + cards + m.group(2),
+    ordered = [featured] + [a for a in articles if a["slug"] != featured["slug"]]
+    rows = "\n\n".join(card_html(a, lead=(a["slug"] == featured["slug"])) for a in ordered)
+    index, list_n = re.subn(
+        r'<section class="post-list" id="postList" aria-label="글 목록">.*?</section>',
+        lambda m: '<section class="post-list" id="postList" aria-label="글 목록">\n' + rows + '\n        </section>',
         index,
+        count=1,
         flags=re.S,
     )
-    index, hero_n = re.subn(
-        r'      <a class="hero" id="heroSection".*?\n      </a>',
-        lambda _: hero_html(featured), index, flags=re.S,
-    )
     index, count_n = re.subn(
-        r'(<span class="sec-count" id="postCount">)\d+편(</span>)',
-        lambda m: f"{m.group(1)}{len(articles)}편{m.group(2)}", index,
+        r'(<span class="list-count" id="postCount">)전체 글 \d+편(</span>)',
+        lambda m: f"{m.group(1)}전체 글 {len(articles)}편{m.group(2)}",
+        index,
     )
-    if (hero_n, count_n) != (1, 1):
-        raise ValueError("index.html의 대표 글과 글 수 표시 위치를 확인하세요")
+    if (list_n, count_n) != (1, 1):
+        raise ValueError("index.html의 글 목록과 글 수 표시 위치를 확인하세요")
     ld_items = []
     for a in articles:
         ld_items.append(

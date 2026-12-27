@@ -11,7 +11,7 @@
 
 ```
 /
-├─ index.html              # 홈(대표 글 + 카드 목록 + 카테고리 필터)
+├─ index.html              # 홈(대표 글 포함 1열 글 목록 + 카테고리 필터)
 ├─ posts/                  # 글 1편 = HTML 1개 (각각 독립 URL)
 │  ├─ ai-security-3-rules.html
 │  ├─ vibe-coding-workshop.html
@@ -20,11 +20,11 @@
 │  ├─ (신규 28편)
 │  └─ _template.html       # 새 글 템플릿 (robots.txt로 크롤링 차단)
 ├─ tools/                  # 글 대량 생성기
-│  ├─ generate.py          # 메타데이터 + 본문 → 글 페이지·posts.json·index.html 카드
+│  ├─ generate.py          # 메타데이터 + 본문 → 글 페이지·posts.json·index.html 목록 행
 │  ├─ meta_*.py            # 글 메타데이터(제목·설명·카테고리·날짜·태그·CTA)
 │  └─ bodies/<slug>.html   # 본문(<div class="prose"> 안쪽만)
 ├─ assets/
-│  ├─ style.css            # 전체 디자인(라이트/다크, 반응형)
+│  ├─ style.css            # 전체 디자인(모노톤 에디토리얼, 반응형)
 │  ├─ favicon.svg
 │  └─ og-cover.png         # SNS 공유 썸네일 1200×630
 ├─ posts.json              # 글 목록 메타데이터(제목·설명·카테고리·날짜) + baseUrl
@@ -55,7 +55,7 @@
 python3 tools/generate.py && python3 build.py
 ```
 
-글 페이지, `posts.json`, `index.html` 카드·JSON-LD, `sitemap.xml`, `feed.xml` 이 한 번에 갱신됩니다.
+글 페이지, `posts.json`, `index.html` 목록 행·JSON-LD, `sitemap.xml`, `feed.xml` 이 한 번에 갱신됩니다.
 
 ### 방법 B — 템플릿 복사
 
@@ -70,9 +70,9 @@ python3 tools/generate.py && python3 build.py
 2. **`posts.json` 에 항목 추가** — 같은 슬러그로 `slug`, `title`, `description`, `category`, `date`, `read` 를 넣습니다.
    배열 앞쪽에 넣은 글이 최신 글이 됩니다. 대표 글로 올릴 글에는 `"featured": true` 를 붙입니다.
 
-3. **`index.html` 에 카드 추가** — `#postGrid` 안의 `<a class="card" ...>` 를 복사해
+3. **`index.html` 에 목록 행 추가** — `#postList` 안의 `<a class="post-row" ...>` 를 복사해
    `href`, `data-cat`(카테고리), `<time datetime="...">`, 제목, 요약, 썸네일 SVG를 바꿉니다.
-   대표 글을 바꿀 때는 `#heroSection` 의 링크·제목·요약·`data-cat` 도 함께 바꿉니다.
+   대표 글을 바꿀 때는 목록 맨 위 행의 클래스에 `post-row--lead` 를 붙이고 `fetchpriority="high"` 이미지를 그 행으로 옮깁니다.
 
 마지막으로 아래를 실행하면 `sitemap.xml` 과 `feed.xml` 이 새 글에 맞게 다시 만들어집니다.
 
@@ -95,15 +95,15 @@ git push origin main
 
 | 토큰 | 값 | 쓰임 |
 |---|---|---|
-| `--bg` | `#FAF9F6` | 웜 아이보리 배경 |
-| `--accent` | `#1E4D40` | 딥 포레스트(브랜드 주색) |
-| `--warm` | `#B85D3B` | 웜 브릭(강조) |
-| `--ink` | `#16191D` | 본문 제목 |
-| `--ink-2` | `#4A5058` | 본문 |
-| `--line` | `#E6E3DC` | 구분선 |
+| `--paper` | `#FFFFFF` | 헤더·본문 바탕 |
+| `--paper-soft` | `#F8F7F5` | 목록 영역·요약 상자 바탕 |
+| `--ink` | `#161616` | 제목·강조(딥 차콜) |
+| `--ink-2` | `#444444` | 본문 |
+| `--ink-3` | `#757575` | 날짜·보조 텍스트 |
+| `--line` | `#E4E3DF` | 구분선 |
 
-`@media (prefers-color-scheme: dark)` 블록이 기기 다크모드에서 자동으로 색을 바꿉니다.
-폰트는 Pretendard(본문) + Hahmlet(인용구) CDN을 그대로 사용합니다.
+라이트 모노톤 단일 테마입니다(기기 다크모드 자동 반전 없음, `color-scheme: light`).
+폰트는 Pretendard CDN 하나만 쓰고, 썸네일은 CSS `filter: grayscale(100%) contrast(1.04)` 로 톤을 통일합니다.
 
 ## 배포
 
