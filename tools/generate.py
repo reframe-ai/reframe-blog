@@ -24,8 +24,7 @@ TOOLS = ROOT / "tools"
 BASE = "https://blog.re-frame.kr"
 CATEGORIES = ["AI 업무실무", "바이브코딩", "강의현장", "교육칼럼"]
 
-# ---------------------------------------------------------------- 카드 썸네일
-# 카드·대표 글과 공유 미리보기는 같은 이미지 파일을 사용한다.
+# 글 본문 표지와 공유 미리보기에서만 이미지를 사용한다.
 THUMB_DIR = ROOT / "assets" / "thumbs"
 THUMB_URL = "/assets/thumbs"
 
@@ -80,15 +79,14 @@ def load_articles():
     return items
 
 
-def cover_attributes(a, *, card=False):
-    """사진과 화면 캡처는 원래 비율로 보여 주고, 글에서는 색상도 유지한다."""
+def cover_attributes(a):
+    """글 표지의 사진과 화면 캡처는 원래 비율과 색상을 유지한다."""
     if not a.get("original_cover"):
         return "", ""
     image = a["image"]
     ratio = f'{image["width"]} / {image["height"]}'
     wrapper = f' style="aspect-ratio: {ratio}"'
-    picture = ' style="transform: none"' if card else ' style="filter: none"'
-    return wrapper, picture
+    return wrapper, ' style="filter: none"'
 
 
 def post_html(a, related):
@@ -291,18 +289,13 @@ def post_html(a, related):
 
 def card_html(a, lead=False):
     """글 목록의 가로 행 하나. 대표 글(lead)은 같은 행 구조에 크기만 살짝 크다."""
-    wrapper, picture = cover_attributes(a, card=True)
     cls = "post-row post-row--lead" if lead else "post-row"
-    loading = 'fetchpriority="high"' if lead else 'loading="lazy"'
     return f"""        <a class="{cls}" href="posts/{a['slug']}.html" data-cat="{attr(a['category'])}">
           <div class="post-info">
             <p class="post-meta"><span class="post-cat">{escape(a['category'])}</span><span aria-hidden="true">·</span><time datetime="{a['date']}">{date_dot(a['date'])}</time></p>
             <h2 class="post-title">{escape(a['title'])}</h2>
             <p class="post-excerpt">{escape(a['desc'])}</p>
             <span class="post-more">읽어보기 <span aria-hidden="true">→</span></span>
-          </div>
-          <div class="post-thumb"{wrapper}>
-            <img src="{THUMB_URL}/{a['slug']}.webp" alt="{attr(a.get('cover_alt', a['title']))}"{picture} width="{a['image']['width']}" height="{a['image']['height']}" {loading} decoding="async" />
           </div>
         </a>"""
 
