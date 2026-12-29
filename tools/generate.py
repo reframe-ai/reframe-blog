@@ -304,8 +304,10 @@ def main():
     articles = load_articles()
     seen = set()
     errors = []
-    if sum(bool(a.get("featured")) for a in articles) != 1:
-        errors.append("대표 글은 1편만 지정하세요")
+    if not articles:
+        errors.append("게시할 글이 없습니다")
+    if sum(bool(a.get("featured")) for a in articles) > 1:
+        errors.append("대표 글은 최대 1편만 지정하세요")
     for a in articles:
         for k in ("slug", "title", "desc", "category", "date", "read", "keywords", "tags", "cta", "thumb"):
             if not a.get(k):
@@ -331,7 +333,8 @@ def main():
         return 1
 
     articles.sort(key=lambda a: a["date"], reverse=True)
-    featured = next(a for a in articles if a.get("featured"))
+    # 고정한 글이 없으면 발행일이 가장 최근인 첫 글을 대표로 표시한다.
+    featured = next((a for a in articles if a.get("featured")), articles[0])
 
     # 글 페이지
     for a in articles:
@@ -365,7 +368,7 @@ def main():
                 "date": a["date"],
                 **({"modified": a["modified"]} if a.get("modified") else {}),
                 "read": a["read"],
-                **({"featured": True} if a.get("featured") else {}),
+                **({"featured": True} if a is featured else {}),
             }
             for a in articles
         ],

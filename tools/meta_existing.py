@@ -13,7 +13,6 @@ ARTICLES = [
         "tags": ["#공공기관AI교육", "#AI보안", "#개인정보", "#생성형AI"],
         "cta": "edu",
         "thumb": "shield",
-        "featured": True,
     },
     {
         "slug": "vibe-coding-workshop",

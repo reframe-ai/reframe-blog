@@ -18,7 +18,8 @@
       "description": "주식회사 리프레임은 전주에 있는 AI 교육 전문기업입니다. 공공기관과 기업, 학교를 찾아가 강의하고 기관별 위탁교육을 기획·운영합니다.",
       "category": "강의현장",
       "date": "2026-12-30",
-      "read": "2분"
+      "read": "2분",
+      "featured": true
     },
     {
       "slug": "reframe-academy-first-winter",
@@ -51,8 +52,7 @@
       "category": "AI 업무실무",
       "date": "2026-12-15",
       "modified": "2026-12-25",
-      "read": "8분",
-      "featured": true
+      "read": "8분"
     },
     {
       "slug": "prompt-4-steps",
