@@ -6,7 +6,31 @@
     <description>공공기관·기업·학교 현장에서 검증한 AI 업무 실무, 바이브코딩, 강의 현장의 기록. (주)리프레임 박선례 대표가 쓰는 AI 교육 블로그.</description>
     <language>ko-KR</language>
     <atom:link href="https://blog.re-frame.kr/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>기관·기업을 위한 AI 실무 교육, 주식회사 리프레임</title>
+      <link>https://blog.re-frame.kr/posts/reframe-ai-training.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/reframe-ai-training.html</guid>
+      <category>강의현장</category>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <description>주식회사 리프레임은 전주에 있는 AI 교육 전문기업입니다. 공공기관과 기업, 학교를 찾아가 강의하고 기관별 위탁교육을 기획·운영합니다.</description>
+    </item>
+    <item>
+      <title>리프레임평생교육원의 첫 겨울, 다섯 번의 지식나눔</title>
+      <link>https://blog.re-frame.kr/posts/reframe-academy-first-winter.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/reframe-academy-first-winter.html</guid>
+      <category>강의현장</category>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <description>안녕하세요. 리프레임평생교육원 원장 박선례입니다. 2026년 11월, 전주 송천동에 리프레임평생교육원을 열었습니다.</description>
+    </item>
+    <item>
+      <title>전북에서 가르치고 배우는 분들을 위한 신문, 리프레임 뉴스</title>
+      <link>https://blog.re-frame.kr/posts/reframe-news-jeonbuk.html</link>
+      <guid isPermaLink="true">https://blog.re-frame.kr/posts/reframe-news-jeonbuk.html</guid>
+      <category>교육칼럼</category>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <description>리프레임 뉴스(Re:frame News)는 주식회사 리프레임이 전주에서 발행하는 교육 전문 인터넷신문입니다. 전북을 중심으로 학교와 평생교육 현장의 소식, 지역의 변화, AI와 디지털 기술의 흐름을 전합니다.</description>
+    </item>
     <item>
       <title>오늘 열린 '모두의 AI' — 배움의 창구는 결국 사람 곁에 있습니다</title>
       <link>https://blog.re-frame.kr/posts/everyone-ai-launch.html</link>
