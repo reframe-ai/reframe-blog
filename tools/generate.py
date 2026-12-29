@@ -80,7 +80,19 @@ def load_articles():
     return items
 
 
+def cover_attributes(a, *, card=False):
+    """사진과 화면 캡처는 원래 비율로 보여 주고, 글에서는 색상도 유지한다."""
+    if not a.get("original_cover"):
+        return "", ""
+    image = a["image"]
+    ratio = f'{image["width"]} / {image["height"]}'
+    wrapper = f' style="aspect-ratio: {ratio}"'
+    picture = ' style="transform: none"' if card else ' style="filter: none"'
+    return wrapper, picture
+
+
 def post_html(a, related):
+    wrapper, picture = cover_attributes(a)
     slug = a["slug"]
     url = f"{BASE}/posts/{slug}.html"
     image = a["image"]
@@ -221,8 +233,8 @@ def post_html(a, related):
           </div>
         </header>
 
-        <figure class="article-cover">
-          <img src="{THUMB_URL}/{slug}.webp" alt="{attr(a['title'])}" width="{image['width']}" height="{image['height']}" fetchpriority="high" decoding="async" />
+        <figure class="article-cover"{wrapper}>
+          <img src="{THUMB_URL}/{slug}.webp" alt="{attr(a.get('cover_alt', a['title']))}"{picture} width="{image['width']}" height="{image['height']}" fetchpriority="high" decoding="async" />
         </figure>
 
         <div class="prose">
@@ -279,6 +291,7 @@ def post_html(a, related):
 
 def card_html(a, lead=False):
     """글 목록의 가로 행 하나. 대표 글(lead)은 같은 행 구조에 크기만 살짝 크다."""
+    wrapper, picture = cover_attributes(a, card=True)
     cls = "post-row post-row--lead" if lead else "post-row"
     loading = 'fetchpriority="high"' if lead else 'loading="lazy"'
     return f"""        <a class="{cls}" href="posts/{a['slug']}.html" data-cat="{attr(a['category'])}">
@@ -288,8 +301,8 @@ def card_html(a, lead=False):
             <p class="post-excerpt">{escape(a['desc'])}</p>
             <span class="post-more">읽어보기 <span aria-hidden="true">→</span></span>
           </div>
-          <div class="post-thumb">
-            <img src="{THUMB_URL}/{a['slug']}.webp" alt="{attr(a['title'])}" width="{a['image']['width']}" height="{a['image']['height']}" {loading} decoding="async" />
+          <div class="post-thumb"{wrapper}>
+            <img src="{THUMB_URL}/{a['slug']}.webp" alt="{attr(a.get('cover_alt', a['title']))}"{picture} width="{a['image']['width']}" height="{a['image']['height']}" {loading} decoding="async" />
           </div>
         </a>"""
 

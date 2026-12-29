@@ -33,7 +33,9 @@ ARTICLES = [
             "#AI교육"
         ],
         "cta": "edu",
-        "thumb": "classroom"
+        "thumb": "classroom",
+        "original_cover": True,
+        "cover_alt": "리프레임평생교육원 안내판이 붙은 강의실 입구"
     },
     {
         "slug": "reframe-news-jeonbuk",
@@ -50,6 +52,8 @@ ARTICLES = [
             "#AI와디지털"
         ],
         "cta": "news",
-        "thumb": "news"
+        "thumb": "news",
+        "original_cover": True,
+        "cover_alt": "리프레임 뉴스 홈페이지의 제호와 분야별 메뉴, 최신 기사 목록"
     }
 ]
