@@ -149,9 +149,30 @@ img, svg { max-width: 100%; }
   max-width: 640px;
 }
 
-@media (max-width: 700px) {
-  .intro-divider { display: none; }
-  .intro-tail { display: block; }
+.intro-author {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20%;
+  align-items: center;
+  gap: 1%;
+  padding: 10px 0 16px;
+}
+.intro-art {
+  display: block;
+  width: min(100%, 170px);
+  height: auto;
+  justify-self: center;
+  filter: contrast(1.08);
+}
+.intro-author .intro-title { font-size: min(3.36vw, 34px); }
+.intro-author .intro-divider {
+  color: var(--line-strong);
+  font-weight: 400;
+}
+@media (max-width: 860px) {
+  .intro-author { grid-template-columns: minmax(0, 1fr) 29%; }
+  .intro-author .intro-title { font-size: clamp(26px, 4.3vw, 34px); }
+  .intro-author .intro-divider { display: none; }
+  .intro-author .intro-tail { display: block; }
 }
 
 /* --------------------------------------------------------------------------
@@ -641,7 +662,9 @@ img, svg { max-width: 100%; }
 
   .intro { padding: 40px 0 28px; }
   .intro-title { font-size: 27px; margin-bottom: 10px; }
-  .intro .intro-title { font-size: min(27px, 7.1vw); }
+  .intro.intro-author { padding: 20px 0 22px; }
+  .intro-author .intro-title { font-size: min(27px, 5.55vw); }
+  .intro-author .intro-desc { font-size: clamp(12px, 3.65vw, 15px); }
   .intro-desc { font-size: 15px; }
 
   /* 필터 버튼은 줄바꿈해서 전부 보이게, 글 수는 아래 별도 줄에 조용히 */
